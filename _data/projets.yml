@@ -27,6 +27,12 @@
       texte: "Commander, faire son marché, réserver un service, inscrire ses enfants à l'école ou se faire livrer en moto-taxi, avec paiement sécurisé."
       liens:
         - { label: "Voir le site", url: "https://nkwel.com/" }
+    - titre: "RE.CONNECT2027, les Rencontres Entrepreneuriales"
+      image: reconnect.jpg
+      techno: "Site événementiel · NKWEL SARL"
+      texte: "Le site de RE.CONNECT2027, quatre jours d'ateliers, de rencontres B2B et de partenariats organisés par NKWEL SARL du 24 au 27 février 2027 au Jardin du Musée National de Yaoundé : programme, ateliers, inscription et espace partenaires."
+      liens:
+        - { label: "Voir le site", url: "https://nkwel.com/rec" }
     - titre: "Postora, la gestion des réseaux sociaux"
       image: postora.jpg
       techno: "SaaS · IA"
@@ -77,3 +83,9 @@
       techno: Site vitrine
       texte: "Un site vitrine pour une entreprise du secteur agricole : machines, tracteurs et équipements."
       liens: []
+    - titre: "Site pour un centre de santé (maquette)"
+      image: sante-maquette.jpg
+      techno: "Maquette · proposition"
+      texte: "Une proposition de site pour un centre médical de Yaoundé : spécialités en images, une page par service, prise de rendez-vous, accès et contact, bouton WhatsApp. C'est une maquette de démonstration, pas encore un site en service."
+      liens:
+        - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/sainte-bernadette-maquette/" }
