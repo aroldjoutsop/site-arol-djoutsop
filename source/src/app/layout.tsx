@@ -10,13 +10,13 @@ import "../components/sites/arol/arol.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aroldjoutsop.github.io/site-arol-djoutsop/"),
-  title: "Arol Djoutsop · Développeur web, mobile et IA au Cameroun",
+  title: "Le blog d'Arol Djoutsop · Sites, applications, Mobile Money et SEO",
   description:
-    "Sites et applications web, applications mobiles, SEO, déploiement, design et IA. Arol Djoutsop construit des produits numériques qui durent, du concept à la mise en production.",
+    "Des articles concrets et sans jargon sur les sites web, les applications mobiles, le paiement Mobile Money, le référencement et l'IA, par Arol Djoutsop, ingénieur logiciel au Cameroun.",
   icons: { icon: "/sites/arol/img/favicon.png", apple: "/sites/arol/img/apple-touch-icon.png" },
   openGraph: {
-    title: "Arol Djoutsop · Développeur web, mobile et IA",
-    description: "Des produits numériques qui durent, du concept à la mise en production.",
+    title: "Le blog d'Arol Djoutsop",
+    description: "Sites, applications, Mobile Money, SEO et IA : des conseils concrets pour réussir vos projets numériques.",
     images: ["sites/arol/img/arol-hero.jpg"],
     locale: "fr_FR",
     type: "website",

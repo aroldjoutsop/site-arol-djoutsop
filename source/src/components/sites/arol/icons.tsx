@@ -13,6 +13,12 @@ export const External = (p: P) => (<svg {...base(p)}><path d="M14 4h6v6M20 4l-9 
 export const Mail = (p: P) => (<svg {...base(p)}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>);
 export const Phone = (p: P) => (<svg {...base(p)}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>);
 export const Pin = (p: P) => (<svg {...base(p)}><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>);
+export const Award = (p: P) => (<svg {...base(p)}><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" /></svg>);
+export const Book = (p: P) => (<svg {...base(p)}><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z" /><path d="M4 19V5M8 7h8" /></svg>);
+export const Copy = (p: P) => (<svg {...base(p)}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>);
+export const Tag = (p: P) => (<svg {...base(p)}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8" r="1.4" /></svg>);
+export const Star = ({ on, ...p }: P & { on?: boolean }) => (<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden {...p}><path fill={on ? "#f5b301" : "#d9d4d2"} d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>);
+export const XLogo = (p: P) => (<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden {...p}><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z" /></svg>);
 export const Check = (p: P) => (<svg {...base(p)}><path d="m5 12 5 5 9-10" /></svg>);
 
 export const Sparkle = (p: P) => (
@@ -51,6 +57,7 @@ export function CatIcon({ id, size = 34 }: { id: string; size?: number }) {
     case "devops": return (<svg {...s}><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z" /><path d="M12 11v5M9.8 13.5 12 11l2.2 2.5" /></svg>);
     case "design": return (<svg {...s}><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.8 0-1.2-.9-1.5-.9-2.6 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7" r="1" /><circle cx="14.5" cy="7" r="1" /></svg>);
     case "ia": return (<svg {...s}><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></svg>);
+    case "cas": return (<svg {...s}><path d="M4 7h16v12H4z" /><path d="M9 7V5h6v2" /><path d="m8.5 13 2.5 2.5 4.5-5" /></svg>);
     default: return (<svg {...s}><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8" r="1.4" /></svg>);
   }
 }

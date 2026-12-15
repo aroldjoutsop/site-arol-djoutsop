@@ -1,5 +1,5 @@
-import { Site } from "@/components/sites/arol/Site";
+import { Home } from "@/components/sites/arol/Home";
 
-export default function Home() {
-  return <Site />;
+export default function Page() {
+  return <Home />;
 }

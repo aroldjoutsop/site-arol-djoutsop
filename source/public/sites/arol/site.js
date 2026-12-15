@@ -1,4 +1,4 @@
-/* Interactions du site d'Arol Djoutsop (sans dépendance) */
+/* Interactions du blog d'Arol Djoutsop (sans dépendance) */
 (function () {
   "use strict";
   var EMAIL = "aroldjoutsop19@gmail.com";
@@ -8,10 +8,12 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var lockCount = 0;
-  function lock(on) { lockCount += on ? 1 : -1; document.documentElement.style.overflow = lockCount > 0 ? "hidden" : ""; }
+  function lock(on) { lockCount = Math.max(0, lockCount + (on ? 1 : -1)); document.documentElement.style.overflow = lockCount > 0 ? "hidden" : ""; }
+  function scrollToEl(el) { if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   /* En-tête : pilule, puis barre fixe au défilement */
   var header = $("[data-header]");
+  var toTop = $("[data-to-top]");
   var spacer = document.createElement("div");
   spacer.className = "ad-header-spacer";
   header.parentNode.insertBefore(spacer, header.nextSibling);
@@ -27,12 +29,7 @@
       header.classList.remove("is-fixed"); spacer.style.display = "none";
     }
     toTop.classList.toggle("is-visible", y > 600);
-    // lien actif
-    var current = "";
-    $$("main section[id]").forEach(function (s) { if (s.getBoundingClientRect().top < 140) current = s.id; });
-    $$(".ad-nav a").forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + current); });
   }
-  var toTop = $("[data-to-top]");
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   measure();
   window.addEventListener("resize", measure);
@@ -49,40 +46,25 @@
   $$("[data-close-drawer]").forEach(function (b) { b.addEventListener("click", function () { drawerOpen(false); }); });
   drawer.addEventListener("click", function (e) { if (e.target === drawer) drawerOpen(false); });
 
-  /* Liens vers Contact et À propos : ouvrir l'accordéon */
-  function openAcc(id) { var d = document.getElementById(id); if (d && d.tagName === "DETAILS") d.open = true; }
-  $$('a[href="#contact"], a[href="#a-propos"], a[href="#offres"]').forEach(function (a) {
-    a.addEventListener("click", function () { openAcc(a.getAttribute("href").slice(1)); });
-  });
-  if (location.hash) openAcc(location.hash.slice(1));
-
-  /* Devis par e-mail */
-  var quote = $("[data-quote]");
-  quote.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var mail = quote.email.value.trim();
-    var body = "Bonjour Arol,\n\nJ'aimerais recevoir un devis pour mon projet.\n\nMon projet en quelques mots :\n\n\nMon adresse e-mail : " + mail + "\n";
-    $("[data-quote-note]").hidden = false;
-    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Demande de devis") + "&body=" + encodeURIComponent(body);
-  });
-
-  /* Projets : filtre par domaine et pagination */
-  var grid = $("[data-projects]");
-  var cards = $$(".ad-card", grid);
+  /* Articles : filtre par catégorie (via #categorie) et pagination */
+  var grid = $("[data-articles]");
   var pager = $("[data-pager]");
-  var pages = +pager.getAttribute("data-pages");
+  var cards = grid ? $$(".ad-card", grid) : [];
+  var pages = pager ? +pager.getAttribute("data-pages") : 1;
   var page = 1, filter = "all";
   var labels = {};
   $$(".ad-topic").forEach(function (t) { labels[t.getAttribute("data-filter")] = $(".ad-topic-label", t).textContent; });
+  $$(".ad-nav a, .ad-drawer nav a").forEach(function (a) { var h = (a.getAttribute("href") || "").split("#")[1]; if (h && !labels[h]) labels[h] = a.textContent; });
   function render() {
+    if (!grid) return;
     var list = cards.filter(function (c) { return filter === "all" || c.getAttribute("data-cat") === filter; });
     cards.forEach(function (c) { c.hidden = true; });
     if (filter === "all") {
       list.forEach(function (c) { c.hidden = +c.getAttribute("data-page") !== page; });
-      pager.hidden = false;
-      $("[data-page-label]").textContent = "Page " + page + " sur " + pages;
-      $("[data-prev]").disabled = page === 1;
-      $("[data-next]").disabled = page === pages;
+      pager.hidden = pages < 2;
+      $("[data-page-label]", pager).textContent = "Page " + page + " sur " + pages;
+      $("[data-prev]", pager).disabled = page === 1;
+      $("[data-next]", pager).disabled = page === pages;
     } else {
       list.forEach(function (c) { c.hidden = false; });
       pager.hidden = true;
@@ -90,75 +72,118 @@
     list.forEach(function (c) { if (!c.hidden) c.classList.add("is-in"); });
     var state = $("[data-filter-state]");
     state.hidden = filter === "all";
-    if (filter !== "all") $("[data-filter-label]").textContent = list.length + " projet" + (list.length > 1 ? "s" : "") + " · " + (labels[filter] || "");
+    if (filter !== "all") $("[data-filter-label]").textContent = list.length + " article" + (list.length > 1 ? "s" : "") + " · " + (labels[filter] || "");
     $$(".ad-topic").forEach(function (t) { t.classList.toggle("is-active", t.getAttribute("data-filter") === filter); });
+    $$(".ad-nav a").forEach(function (a) { a.classList.toggle("is-active", filter !== "all" && (a.getAttribute("href") || "").split("#")[1] === filter); });
   }
-  function goProjects() { document.getElementById("projets").scrollIntoView({ behavior: "smooth" }); }
-  $$("[data-filter]").forEach(function (b) {
-    b.addEventListener("click", function (e) {
-      e.preventDefault();
-      var f = b.getAttribute("data-filter");
-      if (f === "seo") { document.getElementById("services").scrollIntoView({ behavior: "smooth" }); return; }
-      filter = f; page = 1; render(); goProjects();
-    });
-  });
-  $("[data-prev]").addEventListener("click", function () { if (page > 1) { page--; render(); goProjects(); } });
-  $("[data-next]").addEventListener("click", function () { if (page < pages) { page++; render(); goProjects(); } });
+  var catIds = {};
+  cards.forEach(function (c) { catIds[c.getAttribute("data-cat")] = true; });
+
+  function openAcc(id) { var d = document.getElementById(id); if (d && d.tagName === "DETAILS") { d.open = true; return d; } return null; }
+  // Traite un #ancre de la page d'accueil. Renvoie true si géré.
+  function handleHash(hash, smooth) {
+    if (!hash) return false;
+    var acc = openAcc(hash);
+    if (acc) { if (smooth) scrollToEl(acc); else acc.scrollIntoView(); return true; }
+    if (!grid) return false;
+    if (catIds[hash] || hash === "articles") {
+      filter = catIds[hash] ? hash : "all"; page = 1; render();
+      var target = document.getElementById("articles");
+      if (smooth) scrollToEl(target); else target.scrollIntoView();
+      return true;
+    }
+    return false;
+  }
+  if (pager) {
+    $("[data-prev]", pager).addEventListener("click", function () { if (page > 1) { page--; render(); scrollToEl(document.getElementById("articles")); } });
+    $("[data-next]", pager).addEventListener("click", function () { if (page < pages) { page++; render(); scrollToEl(document.getElementById("articles")); } });
+  }
   render();
 
-  /* Fenêtre de détail */
-  var modal = $("[data-modal]");
-  var modalBody = $("[data-modal-body]");
-  var lastFocus = null;
-  function openProject(slug) {
-    var src = document.getElementById("detail-" + slug);
-    if (!src) return;
-    lastFocus = document.activeElement;
-    modalBody.innerHTML = src.innerHTML;
-    var h = $(".ad-modal-h", modalBody); if (h) h.id = "ad-modal-title";
-    if (!modal.classList.contains("is-open")) lock(true);
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
-    $("[data-close-modal]").focus();
+  // Liens vers une ancre de la page courante (ex. index.html#mobile depuis l'accueil)
+  function samePage(a) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || !u.hash) return false;
+      var dir = function (p) { return p.replace(/[^\/]*$/, ""); };
+      var file = function (p) { return p.replace(/^.*\//, ""); };
+      if (dir(u.pathname) !== dir(location.pathname)) return false;
+      var f1 = file(u.pathname), f2 = file(location.pathname);
+      return f1 === f2 || ((f1 === "" || f1 === "index.html") && (f2 === "" || f2 === "index.html"));
+    } catch (e) { return false; }
   }
-  function closeModal() {
-    if (!modal.classList.contains("is-open")) return;
-    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true"); lock(false);
-    if (lastFocus) lastFocus.focus();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!samePage(a)) return;
+    var hash = decodeURIComponent(new URL(a.href, location.href).hash.slice(1));
+    drawerOpen(false);
+    if (handleHash(hash, true)) {
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, "", "#" + hash);
+    }
+  });
+  window.addEventListener("hashchange", function () { handleHash(decodeURIComponent(location.hash.slice(1)), true); });
+  if (location.hash) {
+    var h0 = decodeURIComponent(location.hash.slice(1));
+    window.addEventListener("load", function () { setTimeout(function () { handleHash(h0, false); }, 30); });
+    handleHash(h0, false);
   }
-  $$("[data-open-project]").forEach(function (b) { b.addEventListener("click", function () { openProject(b.getAttribute("data-open-project")); }); });
-  $("[data-close-modal]").addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+
+  /* Inscription par e-mail (ouvre la messagerie) */
+  var sub = $("[data-subscribe]");
+  if (sub) sub.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var mail = sub.email.value.trim();
+    var body = "Bonjour Arol,\n\nJe souhaite recevoir vos nouveaux articles par e-mail.\n\nMon adresse : " + mail + "\n";
+    $("[data-subscribe-note]").hidden = false;
+    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inscription au blog") + "&body=" + encodeURIComponent(body);
+  });
+
+  /* Partage d'un article */
+  var shareBox = $("[data-share-box]");
+  if (shareBox) {
+    var url = location.href.split("#")[0];
+    var title = ($(".ad-post h1") || {}).textContent || document.title;
+    var u = encodeURIComponent(url), t = encodeURIComponent(title);
+    var links = {
+      facebook: "https://www.facebook.com/sharer/sharer.php?u=" + u,
+      x: "https://twitter.com/intent/tweet?url=" + u + "&text=" + t,
+      linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + u,
+      whatsapp: "https://wa.me/?text=" + encodeURIComponent(title + " " + url),
+    };
+    $$("[data-share]", shareBox).forEach(function (a) { a.href = links[a.getAttribute("data-share")]; });
+    var field = $("[data-copy-url]", shareBox), label = $("[data-copy-label]", shareBox);
+    field.value = url;
+    $("[data-copy-btn]", shareBox).addEventListener("click", function () {
+      function done() { label.textContent = "Lien copié"; setTimeout(function () { label.textContent = "Copier le lien"; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { field.select(); document.execCommand("copy"); done(); });
+      else { field.select(); document.execCommand("copy"); done(); }
+    });
+  }
 
   /* Recherche */
   var box = $("[data-search-box]");
   var input = $("[data-search-input]");
   var results = $("[data-search-results]");
-  var items = $$("[data-search]").map(function (el) {
-    var isProject = el.hasAttribute("data-cat");
-    var pill = $(".ad-pill", el);
-    return {
-      el: el, text: el.getAttribute("data-search").toLowerCase(), title: $("h4", el).textContent,
-      color: pill ? pill.style.background : "#206a35", kind: isProject ? "Projet" : "Service",
-      slug: isProject ? $("[data-open-project]", el).getAttribute("data-open-project") : null,
-    };
+  var items = $$("[data-search-index] li").map(function (li) {
+    var a = $("a", li);
+    return { text: li.getAttribute("data-search").toLowerCase(), title: a.textContent, href: a.href, color: li.getAttribute("data-color"), label: li.getAttribute("data-label") };
   });
   function norm(s) { return s.normalize ? s.normalize("NFD").replace(/[̀-ͯ]/g, "") : s; }
   function search() {
     var q = norm(input.value.trim().toLowerCase());
     results.innerHTML = "";
     if (!q) return;
-    var found = items.filter(function (it) { return norm(it.text).indexOf(q) !== -1; });
-    if (!found.length) { var li = document.createElement("li"); li.className = "ad-search-empty"; li.textContent = "Aucun résultat pour « " + input.value.trim() + " »."; results.appendChild(li); return; }
+    var words = q.split(/\s+/);
+    var found = items.filter(function (it) { var t = norm(it.text); return words.every(function (w) { return t.indexOf(w) !== -1; }); });
+    if (!found.length) { var li = document.createElement("li"); li.className = "ad-search-empty"; li.textContent = "Aucun article pour « " + input.value.trim() + " »."; results.appendChild(li); return; }
     found.forEach(function (it) {
-      var li = document.createElement("li"), b = document.createElement("button"), dot = document.createElement("span"), t = document.createElement("span"), k = document.createElement("small");
-      dot.className = "ad-dot"; dot.style.background = it.color; t.textContent = it.title; k.textContent = it.kind;
-      b.appendChild(dot); b.appendChild(t); b.appendChild(k);
-      b.addEventListener("click", function () {
-        searchOpen(false);
-        if (it.slug) { openProject(it.slug); }
-        else { it.el.scrollIntoView({ behavior: "smooth", block: "center" }); }
-      });
-      li.appendChild(b); results.appendChild(li);
+      var li = document.createElement("li"), a = document.createElement("a"), dot = document.createElement("span"), t = document.createElement("span"), k = document.createElement("small");
+      a.href = it.href; a.className = "ad-search-hit";
+      dot.className = "ad-dot"; dot.style.background = it.color; t.textContent = it.title; k.textContent = it.label;
+      a.appendChild(dot); a.appendChild(t); a.appendChild(k);
+      li.appendChild(a); results.appendChild(li);
     });
   }
   function searchOpen(on) {
@@ -172,7 +197,7 @@
   box.addEventListener("click", function (e) { if (e.target === box) searchOpen(false); });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { searchOpen(false); closeModal(); drawerOpen(false); }
+    if (e.key === "Escape") { searchOpen(false); drawerOpen(false); }
   });
 
   /* Apparition au défilement */
