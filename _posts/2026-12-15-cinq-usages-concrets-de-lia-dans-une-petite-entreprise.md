@@ -2,6 +2,9 @@
 title: "Cinq usages concrets de l'IA dans une petite entreprise"
 date: 2026-12-15 04:30:00 +0100
 categorie: ia
+image: "https://images.pexels.com/photos/16037283/pexels-photo-16037283.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/16037283/"
 points:
   - "Réponses"
   - "Résumés"

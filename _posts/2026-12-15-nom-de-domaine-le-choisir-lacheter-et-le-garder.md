@@ -2,6 +2,9 @@
 title: "Nom de domaine : le choisir, l'acheter et le garder"
 date: 2026-12-15 01:30:00 +0100
 categorie: devops
+image: "https://images.pexels.com/photos/9052803/pexels-photo-9052803.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/9052803/"
 points:
   - "Domaine"
   - ".cm ou .com"

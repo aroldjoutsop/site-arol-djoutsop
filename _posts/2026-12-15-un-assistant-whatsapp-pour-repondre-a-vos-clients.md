@@ -2,6 +2,9 @@
 title: "Un assistant WhatsApp pour répondre à vos clients : ce qu'il faut savoir"
 date: 2026-12-15 01:00:00 +0100
 categorie: ia
+image: "https://images.pexels.com/photos/7433212/pexels-photo-7433212.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/7433212/"
 points:
   - "WhatsApp"
   - "Assistant"

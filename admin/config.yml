@@ -47,6 +47,8 @@ collections:
           - { label: "IA", value: ia }
           - { label: "Déploiement", value: devops }
       - { label: "Image de couverture", name: image, widget: image, required: false, hint: "Facultatif. Sans image, une illustration aux couleurs de la catégorie s'affiche." }
+      - { label: "Crédit photo", name: credit, widget: string, required: false, hint: "Ex. Pexels. Affiché sous l'image de l'article." }
+      - { label: "Lien du crédit photo", name: credit_url, widget: string, required: false, hint: "Adresse de la page de la photo." }
       - { label: "Points clés (si pas d'image)", name: points, widget: list, required: false, hint: "Trois mots-clés courts affichés sur l'illustration." }
       - { label: "Résumé (affiché sur les cartes)", name: extrait, widget: text, hint: "Une ou deux phrases." }
       - { label: "Temps de lecture (minutes)", name: minutes, widget: number, value_type: int, default: 4, min: 1 }

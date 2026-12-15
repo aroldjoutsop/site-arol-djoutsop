@@ -2,6 +2,9 @@
 title: "Site vitrine, boutique en ligne ou application web : lequel choisir ?"
 date: 2026-12-15 08:00:00 +0100
 categorie: web
+image: "https://images.pexels.com/photos/17485352/pexels-photo-17485352.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/17485352/"
 points:
   - "Vitrine"
   - "E-commerce"

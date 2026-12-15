@@ -2,6 +2,9 @@
 title: "Utiliser ChatGPT au travail sans exposer vos données"
 date: 2026-12-15 01:10:00 +0100
 categorie: ia
+image: "https://images.pexels.com/photos/16094040/pexels-photo-16094040.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/16094040/"
 points:
   - "Données"
   - "Règles"

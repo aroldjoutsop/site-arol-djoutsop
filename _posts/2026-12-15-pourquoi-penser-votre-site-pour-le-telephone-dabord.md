@@ -2,6 +2,9 @@
 title: "Pourquoi votre site doit d'abord être pensé pour le téléphone"
 date: 2026-12-15 00:10:00 +0100
 categorie: web
+image: "https://images.pexels.com/photos/5647276/pexels-photo-5647276.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/5647276/"
 points:
   - "Téléphone"
   - "Lisibilité"

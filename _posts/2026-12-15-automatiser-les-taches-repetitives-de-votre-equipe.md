@@ -2,6 +2,9 @@
 title: "Automatiser les tâches répétitives de votre équipe"
 date: 2026-12-15 01:20:00 +0100
 categorie: ia
+image: "https://images.pexels.com/photos/1181360/pexels-photo-1181360.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/1181360/"
 points:
   - "Formulaires"
   - "Rapports"

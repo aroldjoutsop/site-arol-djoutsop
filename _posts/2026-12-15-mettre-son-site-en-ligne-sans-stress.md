@@ -2,6 +2,9 @@
 title: "Mettre son site en ligne sans stress : hébergement, HTTPS et sauvegardes"
 date: 2026-12-15 04:00:00 +0100
 categorie: devops
+image: "https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/574073/"
 points:
   - "Hébergement"
   - "HTTPS"

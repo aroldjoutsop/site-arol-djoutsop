@@ -2,6 +2,9 @@
 title: "Écrire des pages que Google et vos clients comprennent"
 date: 2026-12-15 00:50:00 +0100
 categorie: seo
+image: "https://images.pexels.com/photos/221043/pexels-photo-221043.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/221043/"
 points:
   - "Titres"
   - "Contenu"

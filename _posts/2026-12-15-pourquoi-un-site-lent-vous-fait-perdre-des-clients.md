@@ -2,6 +2,9 @@
 title: "Pourquoi un site lent vous fait perdre des clients"
 date: 2026-12-15 01:40:00 +0100
 categorie: devops
+image: "https://images.pexels.com/photos/5077048/pexels-photo-5077048.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/5077048/"
 points:
   - "Vitesse"
   - "Images"

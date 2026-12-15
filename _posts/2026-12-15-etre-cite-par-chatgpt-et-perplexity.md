@@ -2,6 +2,9 @@
 title: "Être cité par ChatGPT et Perplexity : le GEO expliqué simplement"
 date: 2026-12-15 05:00:00 +0100
 categorie: seo
+image: "https://images.pexels.com/photos/40193375/pexels-photo-40193375.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/40193375/"
 points:
   - "ChatGPT"
   - "Perplexity"

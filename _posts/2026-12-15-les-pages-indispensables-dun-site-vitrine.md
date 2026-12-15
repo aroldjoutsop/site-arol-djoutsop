@@ -2,6 +2,9 @@
 title: "Les pages indispensables d'un site vitrine"
 date: 2026-12-15 00:00:00 +0100
 categorie: web
+image: "https://images.pexels.com/photos/251225/pexels-photo-251225.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/251225/"
 points:
   - "Accueil"
   - "Services"

@@ -2,6 +2,9 @@
 title: "Ce qui fait vraiment varier le prix d'un site web"
 date: 2026-12-15 07:30:00 +0100
 categorie: web
+image: "https://images.pexels.com/photos/6694563/pexels-photo-6694563.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/6694563/"
 points:
   - "Pages"
   - "Fonctions"

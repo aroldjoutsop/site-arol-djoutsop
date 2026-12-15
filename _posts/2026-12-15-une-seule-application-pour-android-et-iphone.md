@@ -2,6 +2,9 @@
 title: "Une seule application pour Android et iPhone : pourquoi je travaille avec Flutter"
 date: 2026-12-15 06:30:00 +0100
 categorie: mobile
+image: "https://images.pexels.com/photos/16442035/pexels-photo-16442035.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/16442035/"
 points:
   - "Flutter"
   - "Android"

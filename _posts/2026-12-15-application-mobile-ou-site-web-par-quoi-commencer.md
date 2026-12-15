@@ -2,6 +2,9 @@
 title: "Application mobile ou site web : par quoi commencer ?"
 date: 2026-12-15 00:20:00 +0100
 categorie: mobile
+image: "https://images.pexels.com/photos/17792243/pexels-photo-17792243.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/17792243/"
 points:
   - "Site"
   - "Application"

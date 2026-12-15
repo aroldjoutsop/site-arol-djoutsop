@@ -216,3 +216,8 @@ p.ad-also{display:block}
   .ad-comment-fields,.ad-comment-note{margin-left:0}
   .ad-comment-fields .ad-btn{width:100%}
 }
+
+.ad-card-media img[src*="://"],.ad-post-cover img[src*="://"]{object-position:center}
+.ad-post-cover.has-credit{margin-bottom:8px}
+.ad-credit{text-align:right;font-size:12.5px;color:var(--muted);margin:0 0 24px}
+.ad-credit a{color:var(--muted)!important;text-decoration:underline}

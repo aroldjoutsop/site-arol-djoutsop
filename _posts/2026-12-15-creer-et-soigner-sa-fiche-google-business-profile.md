@@ -2,6 +2,9 @@
 title: "Créer et soigner sa fiche Google Business Profile"
 date: 2026-12-15 00:40:00 +0100
 categorie: seo
+image: "https://images.pexels.com/photos/8475183/pexels-photo-8475183.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/8475183/"
 points:
   - "Fiche Google"
   - "Photos"

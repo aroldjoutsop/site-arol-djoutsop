@@ -16,7 +16,10 @@ layout: default
       {%- assign lv = art.niveau | default: 1 -%}
       <span>{% include icon.html n="award" size=17 %} Difficulté <span class="ad-stars" aria-label="{{ lv }} sur 3">{% for i in (1..3) %}{% if i <= lv %}{% include icon.html n="star" on=true %}{% else %}{% include icon.html n="star" %}{% endif %}{% endfor %}</span></span>
     </div>
-    <div class="ad-post-cover">{% include cover.html p=art big=true %}</div>
+    <div class="ad-post-cover{% if art.credit and art.image %} has-credit{% endif %}">{% include cover.html p=art big=true %}</div>
+    {%- if art.credit and art.image %}
+    <p class="ad-credit">Photo : {% if art.credit_url %}<a href="{{ art.credit_url }}" target="_blank" rel="noopener">{{ art.credit }}</a>{% else %}{{ art.credit }}{% endif %}</p>
+    {%- endif %}
     {% include promo.html %}
     <div class="ad-post-body">{% include fixlinks.html html=content %}</div>
     <div class="ad-post-tax">

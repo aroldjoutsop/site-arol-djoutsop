@@ -2,6 +2,9 @@
 title: "Une application qui fonctionne même avec une connexion lente"
 date: 2026-12-15 00:30:00 +0100
 categorie: mobile
+image: "https://images.pexels.com/photos/2093596/pexels-photo-2093596.jpeg?auto=compress&cs=tinysrgb&w=1260"
+credit: "Pexels"
+credit_url: "https://www.pexels.com/photo/2093596/"
 points:
   - "Hors ligne"
   - "Légèreté"
