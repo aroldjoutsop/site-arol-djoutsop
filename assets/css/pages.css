@@ -221,3 +221,9 @@ p.ad-also{display:block}
 .ad-post-cover.has-credit{margin-bottom:8px}
 .ad-credit{text-align:right;font-size:12.5px;color:var(--muted);margin:0 0 24px}
 .ad-credit a{color:var(--muted)!important;text-decoration:underline}
+/* Galerie du parcours (À propos) */
+.ad-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 32px}
+.ad-gallery a{display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#eee}
+.ad-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ad-gallery a:hover img{transform:scale(1.04)}
+@media (max-width:640px){.ad-gallery{grid-template-columns:repeat(2,1fr);gap:8px}}

@@ -6,6 +6,16 @@ description: Qui est Arol Djoutsop, ingénieur logiciel et IA au Cameroun, et po
 ---
 Je m'appelle **Arol Djoutsop**. Je suis ingénieur logiciel et IA, basé au Cameroun. Je conçois, je sécurise et j'automatise des systèmes numériques (sites, applications mobiles et web, infrastructure DevOps, automatisations par l'IA) pour des entreprises, des écoles et des organisations, au Cameroun et à l'international.
 
+## Mon parcours
+
+Voici quelques photos de ma remise de diplôme d'ingénieur à l'Institut Africain d'Informatique (IAI), promotion 2024.
+
+<div class="ad-gallery">
+{%- for i in (1..12) -%}{%- capture n %}{% if i < 10 %}0{% endif %}{{ i }}{% endcapture -%}
+<a href="{{ '/assets/img/parcours/diplome-iai-' | append: n | append: '.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/parcours/diplome-iai-' | append: n | append: '-min.jpg' | relative_url }}" alt="Arol Djoutsop à sa remise de diplôme d'ingénieur à l'IAI, photo {{ i }}" loading="lazy" width="600" height="800"></a>
+{%- endfor -%}
+</div>
+
 ## Pourquoi ce blog ?
 
 Beaucoup d'entrepreneurs et de responsables veulent un site, une application ou des outils numériques plus sûrs et plus automatisés, mais ne savent pas par où commencer, combien prévoir ni à qui faire confiance. J'ai créé ce blog pour partager, simplement, ce que j'apprends en construisant des projets réels : les bons choix, les erreurs à éviter et les étapes qui comptent.
