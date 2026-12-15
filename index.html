@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- assign S = site.data.site -%}
+{%- assign start = site.posts | where_exp: "p", "p.url contains 'preparer-son-projet-digital'" | first -%}
+<h1 class="ad-sr">Le blog d'Arol Djoutsop</h1>
+<section class="ad-container ad-hero">
+  <div class="ad-hero-text" data-reveal>
+    <h2>Vous cherchez des conseils clairs pour réussir votre site, votre application ou votre présence en ligne ?</h2>
+    <p>Sur ce blog, je partage ce que j'apprends en construisant des <a href="{{ '/categorie/web/' | relative_url }}">sites web</a>, des <a href="{{ '/categorie/mobile/' | relative_url }}">applications mobiles</a> et des outils pour des entreprises, des écoles et des organisations en Afrique.</p>
+    <p>Paiement Orange Money et MTN MoMo, publication sur le Play Store, <a href="{{ '/categorie/seo/' | relative_url }}">référencement sur Google et dans les IA</a>, hébergement : <strong>des articles concrets, sans jargon</strong>, pour décider en connaissance de cause.</p>
+    {%- if start %}
+    <p>Si vous êtes nouveau sur ce blog, démarrez avec cet article : <a href="{{ start.url | relative_url }}">{{ start.title }}</a></p>
+    {%- endif %}
+    <p>Pour en savoir plus sur ma mission, cliquez <a href="{{ '/a-propos/' | relative_url }}">ici</a>. Pour voir mes réalisations, <a href="{{ S.portfolio }}" target="_blank" rel="noopener">rendez-vous sur mon site</a>.</p>
+    <form class="ad-quote" data-subscribe>
+      <label for="ad-sub-email">Recevoir les articles par e-mail</label>
+      <div class="ad-quote-row">
+        <input id="ad-sub-email" type="email" name="email" placeholder="Saisir votre adresse e-mail" required autocomplete="email">
+        <button type="submit" class="ad-btn">C'est parti</button>
+      </div>
+      <p class="ad-quote-note" data-subscribe-note hidden>Votre messagerie s'ouvre avec une demande d'inscription prête à envoyer.</p>
+    </form>
+  </div>
+  <div class="ad-hero-photo" data-reveal><img src="{{ '/assets/img/arol-hero.jpg' | relative_url }}" alt="Arol Djoutsop" width="720" height="720"></div>
+</section>
+
+<section class="ad-container ad-section" id="sujets">
+  <h3 class="ad-title">{% include icon.html n="sparkle" %} Sujets populaires</h3>
+  <div class="ad-topics" data-reveal>
+    <div class="ad-topics-list">
+      {%- for c in site.data.cats limit: 5 -%}
+      {%- assign n = site.posts | where: "categorie", c.id | size -%}
+      <a href="{{ '/categorie/' | append: c.id | append: '/' | relative_url }}" class="ad-topic">
+        <span class="ad-topic-badge" style="background:{{ c.color }}">{% include cat-icon.html id=c.id size=30 %}<span class="ad-topic-count">{{ n }}</span></span>
+        <span class="ad-topic-label">{{ c.label }}</span>
+      </a>
+      {%- endfor -%}
+    </div>
+    <span class="ad-topics-or">ou</span>
+    <a href="{{ '/articles/' | relative_url }}" class="ad-btn">Parcourir</a>
+  </div>
+</section>
+
+<section class="ad-container ad-section" id="articles">
+  <div class="ad-section-head"><h3 class="ad-title">{% include icon.html n="sparkle" %} Articles récents</h3></div>
+  {% include grid.html posts=site.posts %}
+</section>
+
+{%- assign pop = site.posts | where: "populaire", true -%}
+{%- if pop.size > 0 %}
+<section class="ad-container ad-section" id="populaires">
+  <h3 class="ad-title">{% include icon.html n="sparkle" %} Articles populaires</h3>
+  <div class="ad-grid">{% for p in pop limit: 3 %}{% include card.html p=p %}{% endfor %}</div>
+</section>
+{%- endif %}
+
+{% include cta.html %}

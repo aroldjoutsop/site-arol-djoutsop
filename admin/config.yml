@@ -1,0 +1,63 @@
+# Espace de publication du blog (Sveltia CMS).
+# Connexion : « Sign In Using Access Token » avec un jeton GitHub
+# limité à ce dépôt (Contents : lecture et écriture).
+backend:
+  name: github
+  repo: aroldjoutsop/site-arol-djoutsop
+  branch: main
+  commit_messages:
+    create: "Nouvel article : {{slug}}"
+    update: "Mise à jour de l'article : {{slug}}"
+    delete: "Suppression de l'article : {{slug}}"
+    uploadMedia: "Ajout de l'image {{path}}"
+    deleteMedia: "Suppression de l'image {{path}}"
+
+locale: fr
+site_url: https://aroldjoutsop.github.io/site-arol-djoutsop
+display_url: https://aroldjoutsop.github.io/site-arol-djoutsop
+logo_url: https://aroldjoutsop.github.io/site-arol-djoutsop/assets/img/logo-mark.png
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: articles
+    label: Articles
+    label_singular: Article
+    description: "Écrivez un article : il s'affiche sur le blog environ une minute après la publication."
+    folder: _posts
+    create: true
+    slug: "{{slug}}"
+    path: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: [date, title, categorie]
+    summary: "{{title}} · {{date}}"
+    preview_path: "/{{slug}}/"
+    fields:
+      - { label: "Titre", name: title, widget: string }
+      - { label: "Date de publication", name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ", time_format: "HH:mm" }
+      - label: "Catégorie"
+        name: categorie
+        widget: select
+        options:
+          - { label: "Sites web", value: web }
+          - { label: "Mobile", value: mobile }
+          - { label: "SEO & GEO", value: seo }
+          - { label: "Études de cas", value: cas }
+          - { label: "IA", value: ia }
+          - { label: "Déploiement", value: devops }
+      - { label: "Image de couverture", name: image, widget: image, required: false, hint: "Facultatif. Sans image, une illustration aux couleurs de la catégorie s'affiche." }
+      - { label: "Points clés (si pas d'image)", name: points, widget: list, required: false, hint: "Trois mots-clés courts affichés sur l'illustration." }
+      - { label: "Résumé (affiché sur les cartes)", name: extrait, widget: text, hint: "Une ou deux phrases." }
+      - { label: "Temps de lecture (minutes)", name: minutes, widget: number, value_type: int, default: 4, min: 1 }
+      - label: "Difficulté"
+        name: niveau
+        widget: select
+        default: 1
+        options:
+          - { label: "Débutant (1 étoile)", value: 1 }
+          - { label: "Intermédiaire (2 étoiles)", value: 2 }
+          - { label: "Avancé (3 étoiles)", value: 3 }
+      - { label: "Mot-clé (tag)", name: tag, widget: string, required: false }
+      - { label: "Mettre dans « Articles populaires »", name: populaire, widget: boolean, default: false }
+      - { label: "Contenu de l'article", name: body, widget: markdown }

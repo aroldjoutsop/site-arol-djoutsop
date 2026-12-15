@@ -1,0 +1,36 @@
+- id: web
+  cat: web
+  color: "#206a35"
+  titre: "Sites et applications web"
+  texte: "Des sites vitrines aux plateformes SaaS sur mesure : modernes, rapides et sécurisés, avec React, Next.js et Node.js."
+  points: ["React & Next.js", "API Node.js", "E-commerce & SaaS"]
+- id: mobile
+  cat: mobile
+  color: "#f34115"
+  titre: "Applications mobiles iOS et Android"
+  texte: "Une seule base de code Flutter pour iOS et Android, avec paiement Mobile Money et publication sur les stores."
+  points: ["Flutter", "Mobile Money", "Publication stores"]
+- id: seo
+  cat: seo
+  color: "#c9306f"
+  titre: "Référencement SEO et GEO"
+  texte: "Être visible sur Google et cité dans les réponses de ChatGPT, Gemini ou Perplexity : audit, contenu et données structurées."
+  points: ["Audit technique", "Présence dans les IA", "Schema.org"]
+- id: devops
+  cat: devops
+  color: "#2363c4"
+  titre: "Déploiement et maintenance"
+  texte: "Une mise en ligne fiable et un suivi dans la durée : cloud, VPS, intégration et livraison continues."
+  points: ["Cloud & VPS", "CI/CD", "Suivi & support"]
+- id: design
+  cat: design
+  color: "#12898f"
+  titre: "Design, motion et vidéo"
+  texte: "Interfaces UI/UX, affiches, motion design et vidéos animées générées par le code avec Remotion."
+  points: ["UI/UX", "Motion design", "Remotion"]
+- id: ia
+  cat: ia
+  color: "#6e3fc9"
+  titre: "Intelligence artificielle appliquée"
+  texte: "Intégrer l'IA dans vos produits par API, et automatiser les tâches répétitives de votre équipe."
+  points: ["API d'IA", "Automatisation", "Assistants"]

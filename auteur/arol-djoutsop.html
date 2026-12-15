@@ -1,0 +1,18 @@
+---
+layout: default
+title: Arol Djoutsop
+permalink: /auteur/arol-djoutsop/
+description: Les articles d'Arol Djoutsop, ingénieur logiciel et IA au Cameroun.
+---
+{%- assign S = site.data.site -%}
+<section class="ad-container ad-author-hero" data-reveal>
+  <div class="ad-author-hero-text">
+    <h1>{{ S.auteur }}</h1>
+    <p>Ingénieur logiciel et IA basé au Cameroun. Je conçois des sites web modernes, des applications mobiles et web, je les mets en ligne et je les fais connaître (SEO, motion design, vidéo). J'écris ici pour aider les entrepreneurs, les écoles et les organisations à réussir leurs projets numériques, avec des conseils concrets et sans jargon.</p>
+    <a href="{{ S.portfolio }}" target="_blank" rel="noopener" class="ad-author-site">{% include icon.html n="globe" size=18 %} Site web</a>
+  </div>
+  <div class="ad-author-blob"><img src="{{ '/assets/img/arol.jpg' | relative_url }}" alt="Arol Djoutsop" width="420" height="420"></div>
+</section>
+<section class="ad-container ad-section" id="articles">
+  {% include grid.html posts=site.posts %}
+</section>

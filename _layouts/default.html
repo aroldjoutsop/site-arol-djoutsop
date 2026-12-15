@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+{%- assign S = site.data.site -%}
+{%- capture wa %}{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}{% endcapture -%}
+{%- if page.title and page.url != "/" -%}{%- capture ptitle %}{{ page.title }} · {{ site.title }}{% endcapture -%}{%- else -%}{%- capture ptitle %}{{ site.title }} · Sites, applications, Mobile Money et SEO{% endcapture -%}{%- endif -%}
+{%- assign pdesc = page.extrait | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 180 -%}
+{%- if page.image and page.image != "" -%}{%- assign pimg = page.image -%}{%- else -%}{%- assign pimg = "/assets/img/arol-hero.jpg" -%}{%- endif -%}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ ptitle | escape }}</title>
+<meta name="description" content="{{ pdesc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ pdesc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ pimg | absolute_url }}">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#206a35">
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+</head>
+<body>
+<div class="ad-root" id="top">
+  <div class="ad-topbar"><a href="{{ wa }}" target="_blank" rel="noopener">Me contacter sur WhatsApp : {{ S.telephone_affiche }}</a></div>
+  <header class="ad-header" data-header>
+    <div class="ad-header-inner">
+      <button class="ad-icon-btn ad-only-mobile" data-open-search aria-label="Rechercher">{% include icon.html n="search" %}</button>
+      {% include logo.html %}
+      <nav class="ad-nav" aria-label="Navigation principale">
+        {%- for n in site.data.nav -%}
+        {%- if n.ext -%}<a href="{{ n.url }}" target="_blank" rel="noopener">{{ n.label }}</a>
+        {%- else -%}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} class="is-current" aria-current="page"{% endif %}>{{ n.label }}</a>{%- endif -%}
+        {%- endfor -%}
+        <button class="ad-icon-btn" data-open-search aria-label="Rechercher">{% include icon.html n="search" %}</button>
+      </nav>
+      <button class="ad-icon-btn ad-only-mobile" data-open-drawer aria-label="Ouvrir le menu">{% include icon.html n="dots" %}</button>
+    </div>
+  </header>
+
+  <div class="ad-drawer" data-drawer aria-hidden="true">
+    <div class="ad-drawer-panel">
+      <div class="ad-drawer-head">{% include logo.html small=true %}<button class="ad-icon-btn" data-close-drawer aria-label="Fermer le menu">{% include icon.html n="close" %}</button></div>
+      <nav>
+        {%- for n in site.data.nav -%}
+        {%- if n.ext -%}<a href="{{ n.url }}" target="_blank" rel="noopener" data-close-drawer>{{ n.label }}</a>
+        {%- else -%}<a href="{{ n.url | relative_url }}" data-close-drawer{% if page.url == n.url %} class="is-current"{% endif %}>{{ n.label }}</a>{%- endif -%}
+        {%- endfor -%}
+      </nav>
+      <a class="ad-btn ad-btn-wa" href="{{ wa }}" target="_blank" rel="noopener">{% include icon.html n="wa" size=20 %} Écrire sur WhatsApp</a>
+    </div>
+  </div>
+
+  <main>{{ content }}</main>
+
+  <footer class="ad-footer">
+    <div class="ad-container">
+      <details class="ad-acc" id="offres">
+        <summary>Offres <span class="ad-acc-icon">{% include icon.html n="plus" size=18 %}</span></summary>
+        <ul class="ad-acc-links">
+          <li><a href="{{ '/services/' | relative_url }}">Services</a></li>
+          <li><a href="{{ '/realisations/' | relative_url }}">Réalisations</a></li>
+          <li><a href="{{ S.portfolio }}" target="_blank" rel="noopener">Mon site</a></li>
+          <li><a href="{{ '/partenariats/' | relative_url }}">Partenariats</a></li>
+          <li><a href="{{ '/articles/' | relative_url }}">Articles</a></li>
+        </ul>
+      </details>
+      <details class="ad-acc" id="a-propos">
+        <summary>À propos <span class="ad-acc-icon">{% include icon.html n="plus" size=18 %}</span></summary>
+        <div class="ad-acc-body">
+          <p>Je suis Arol Djoutsop, ingénieur logiciel et IA basé au Cameroun. Sur ce blog, je partage ce que j'apprends en construisant des sites, des applications et des outils pour des entreprises, des écoles et des organisations.</p>
+          <ul class="ad-acc-links">
+            <li><a href="{{ '/a-propos/' | relative_url }}">Ma mission et mes valeurs</a></li>
+            <li><a href="{{ '/auteur/arol-djoutsop/' | relative_url }}">Tous mes articles</a></li>
+          </ul>
+          <div class="ad-socials">
+            <a href="{{ S.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% include icon.html n="in" %}</a>
+            <a href="{{ S.github }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon.html n="gh" %}</a>
+            <a href="{{ S.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% include icon.html n="fb" %}</a>
+          </div>
+        </div>
+      </details>
+      <details class="ad-acc" id="support">
+        <summary>Support <span class="ad-acc-icon">{% include icon.html n="plus" size=18 %}</span></summary>
+        <ul class="ad-acc-links">
+          <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+          <li><a href="{{ '/foire-aux-questions/' | relative_url }}">Foire aux questions</a></li>
+          <li><a href="{{ '/conditions-d-utilisation/' | relative_url }}">Conditions d'utilisation</a></li>
+          <li><a href="{{ '/politique-de-confidentialite/' | relative_url }}">Politique de confidentialité</a></li>
+        </ul>
+      </details>
+      <p class="ad-copy">© Arol Djoutsop, 2024–{{ site.time | date: '%Y' }}</p>
+    </div>
+  </footer>
+
+  <a class="ad-float-wa" href="{{ wa }}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{% include icon.html n="wa" %}</a>
+  <button class="ad-float-top" data-to-top aria-label="Revenir en haut">{% include icon.html n="up" %}</button>
+
+  <div class="ad-search" data-search-box role="dialog" aria-modal="true" aria-label="Rechercher un article" aria-hidden="true">
+    <button class="ad-search-close" data-close-search aria-label="Fermer la recherche">{% include icon.html n="close" size=30 %}</button>
+    <div class="ad-search-inner">
+      <input type="search" placeholder="Rechercher un article…" data-search-input aria-label="Rechercher un article">
+      <p class="ad-search-hint" data-search-hint>Exemples : Mobile Money, Flutter, Google, prix d'un site</p>
+      <ul class="ad-search-results" data-search-results></ul>
+    </div>
+    <ul hidden data-search-index>
+      {%- for p in site.posts -%}{%- assign c = site.data.cats | where: "id", p.categorie | first -%}
+      <li data-search="{{ p.title | escape }} {{ c.label | escape }} {{ p.tag | escape }} {{ p.extrait | strip_html | escape }}" data-color="{{ c.color }}" data-label="{{ c.label | escape }}"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

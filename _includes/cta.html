@@ -1,0 +1,10 @@
+{%- assign S = site.data.site -%}
+<section class="ad-container ad-section">
+  <div class="ad-cta" data-reveal>
+    <div><strong>Un projet en tête ?</strong><p>Site, application mobile, paiement Mobile Money ou référencement : parlons-en.</p></div>
+    <div class="ad-cta-actions">
+      <a class="ad-btn ad-btn-light" href="{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}" target="_blank" rel="noopener">{% include icon.html n="wa" size=20 %} Écrire sur WhatsApp</a>
+      <a class="ad-btn ad-btn-light" href="{{ S.portfolio }}" target="_blank" rel="noopener">Voir mon site {% include icon.html n="ext" size=16 %}</a>
+    </div>
+  </div>
+</section>

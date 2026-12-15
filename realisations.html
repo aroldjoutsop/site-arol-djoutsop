@@ -1,0 +1,29 @@
+---
+layout: page
+title: Réalisations
+permalink: /realisations/
+description: Les applications, plateformes et sites réalisés par Arol Djoutsop, classés par type.
+---
+<p>Voici une sélection de projets que j'ai conçus et développés, seul ou avec des partenaires au Cameroun, en Allemagne, en Turquie, en Suède et aux États-Unis. Ils sont classés par type de projet.</p>
+
+<div class="ad-events">
+  {%- for g in site.data.projets %}
+  <div class="ad-events-sep"><span>{{ g.groupe }}</span></div>
+  {%- for p in g.items %}
+  <div class="ad-event">
+    <img src="{{ '/assets/img/' | append: p.image | relative_url }}" alt="" width="220" height="150" loading="lazy">
+    <div class="ad-event-body">
+      <p class="ad-event-meta">{% include icon.html n="cal" size=16 %} {{ p.techno }}</p>
+      <h3>{{ p.titre }}</h3>
+      <p>{{ p.texte }}</p>
+      {%- if p.liens.size > 0 %}
+      <p class="ad-event-links">{% for l in p.liens %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html n="ext" size=14 %} {{ l.label }}</a>{% endfor %}</p>
+      {%- endif %}
+    </div>
+  </div>
+  {%- endfor %}
+  {%- endfor %}
+</div>
+
+<h2>Un projet du même genre ?</h2>
+<p>Si l'un de ces projets ressemble à ce dont vous avez besoin, <a href="{{ '/contact/' | relative_url }}">écrivez-moi</a> : je vous explique comment on peut l'adapter à votre activité.</p>

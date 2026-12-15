@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{%- assign c = site.data.cats | where: "id", page.cat | first -%}
+{%- assign posts = site.posts | where: "categorie", page.cat -%}
+<section class="ad-container ad-cat-hero" data-reveal>
+  <div class="ad-cat-hero-left">
+    <span class="ad-cat-icon" style="background:{{ c.color }}">{% include cat-icon.html id=c.id size=34 %}</span>
+    <div>
+      <h1>{{ c.label }}</h1>
+      <p>Une collection de <strong>{{ posts.size }} article{% if posts.size > 1 %}s{% endif %}</strong></p>
+    </div>
+  </div>
+  <p class="ad-cat-hero-desc">{{ c.description }}</p>
+</section>
+<section class="ad-container ad-section" id="articles">
+  {% include grid.html posts=posts %}
+</section>
+{% include cta.html %}

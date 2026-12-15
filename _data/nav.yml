@@ -1,0 +1,6 @@
+- { label: "Services", url: "/services/" }
+- { label: "Réalisations", url: "/realisations/" }
+- { label: "Mon site", url: "https://www.aroldjoutsop.tech/", ext: true }
+- { label: "Articles", url: "/articles/" }
+- { label: "Partenariats", url: "/partenariats/" }
+- { label: "À propos", url: "/a-propos/" }

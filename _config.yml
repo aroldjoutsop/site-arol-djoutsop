@@ -1,0 +1,29 @@
+# Blog d'Arol Djoutsop, construit par GitHub Pages (Jekyll)
+title: "Le blog d'Arol Djoutsop"
+description: "Conseils concrets sur les sites web, les applications mobiles, le paiement Mobile Money, le SEO et l'IA, par Arol Djoutsop, ingénieur logiciel et IA au Cameroun."
+lang: fr
+url: "https://aroldjoutsop.github.io"
+baseurl: "/site-arol-djoutsop"
+timezone: Africa/Douala
+permalink: /:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins: []
+# Nombre d'articles par page dans les grilles (accueil, catégories, auteur)
+par_page: 9
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - vendor
+  - node_modules
+include:
+  - _headers

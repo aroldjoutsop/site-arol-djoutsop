@@ -1,0 +1,16 @@
+---
+layout: page
+title: Contact
+permalink: /contact/
+sans_partage: true
+description: Contacter Arol Djoutsop par WhatsApp ou par e-mail pour parler de votre projet.
+---
+{%- assign S = site.data.site -%}
+<p>Vous avez un projet de site, d'application ou une question sur un article ? Le plus rapide est de m'écrire sur WhatsApp : <a href="{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}" target="_blank" rel="noopener">{{ S.telephone_affiche }}</a>. Vous pouvez aussi m'écrire à <a href="mailto:{{ S.email }}">{{ S.email }}</a> ou utiliser le formulaire ci-dessous.</p>
+<form class="ad-contact" data-contact-form data-wa="{{ S.whatsapp }}">
+  <label>Prénom <input name="prenom" type="text" required autocomplete="given-name"></label>
+  <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+  <label>Message <textarea name="message" rows="6" required></textarea></label>
+  <button type="submit" class="ad-btn">Envoyer</button>
+  <p class="ad-quote-note" data-contact-note hidden>WhatsApp s'ouvre avec votre message prêt à envoyer.</p>
+</form>

@@ -1,0 +1,26 @@
+# Catégories du blog. L'ordre ici est celui de la page Articles.
+# Pour en ajouter une : une entrée ici, un fichier dans categorie/, et une option dans admin/config.yml.
+- id: web
+  label: Sites web
+  color: "#206a35"
+  description: "Site vitrine, boutique en ligne ou application web : comment choisir, préparer et réussir votre projet, sans jargon. Prix, délais, contenu, hébergement : tout ce qu'il faut savoir avant de se lancer."
+- id: mobile
+  label: Mobile
+  color: "#f34115"
+  description: "Applications Android et iPhone, paiement Orange Money et MTN MoMo, publication sur Google Play et l'App Store : les étapes et les choix qui comptent pour une application utile au quotidien."
+- id: seo
+  label: SEO & GEO
+  color: "#c9306f"
+  description: "Être trouvé sur Google à Yaoundé, Douala ou ailleurs, et être cité par ChatGPT, Gemini ou Perplexity : des méthodes concrètes pour que vos clients vous trouvent."
+- id: cas
+  label: Études de cas
+  color: "#12898f"
+  description: "Des projets réels racontés de l'intérieur : le besoin de départ, les choix techniques, les difficultés et ce qu'on en retient pour vos propres projets."
+- id: ia
+  label: IA
+  color: "#6e3fc9"
+  description: "L'intelligence artificielle au service des petites entreprises : des usages simples et utiles, ce qu'on peut automatiser, et les limites à connaître."
+- id: devops
+  label: Déploiement
+  color: "#2363c4"
+  description: "Nom de domaine, hébergement, mises à jour et sauvegardes : mettre son site ou son application en ligne et le garder en bonne santé, sans stress."

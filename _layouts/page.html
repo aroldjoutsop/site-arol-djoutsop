@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="ad-container ad-page">
+  {%- if page.hero %}
+  <div class="ad-page-hero" data-reveal><img src="{{ page.hero | relative_url }}" alt="" width="1200" height="520"></div>
+  {%- endif %}
+  <h1 class="ad-page-title" data-reveal>{{ page.title }}</h1>
+  {%- if page.chapo %}<p class="ad-page-chapo">{{ page.chapo }}</p>{% endif %}
+  <div class="ad-prose" data-reveal>
+    {% include fixlinks.html html=content %}
+    {%- unless page.sans_partage %}
+    {% include share.html titre="Partager la page :" %}
+    {%- endunless %}
+  </div>
+</article>

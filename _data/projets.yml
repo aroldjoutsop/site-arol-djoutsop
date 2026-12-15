@@ -1,0 +1,79 @@
+# Réalisations affichées sur la page Réalisations, groupées par type.
+- groupe: Applications mobiles
+  items:
+    - titre: "NKWEL, faire son marché sans sortir"
+      image: nkwel-mobile.jpg
+      techno: Flutter
+      texte: "Application mobile e-commerce pour faire ses courses au marché sans quitter la maison : vendeurs, catégories, paiement sécurisé et livraison."
+      liens:
+        - { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.nkwelbusiness.nkwel&hl=fr" }
+        - { label: "App Store", url: "https://apps.apple.com/cm/app/nkwel/id6754893419" }
+    - titre: "Saah Auto, acheter et vendre une voiture"
+      image: saah-auto.jpg
+      techno: "Flutter · double authentification"
+      texte: "Application de vente de voitures pour la concession Saah à Yaoundé : annonces, recherche et mise en relation, avec une console d'administration protégée."
+      liens: []
+    - titre: "Folio E-School, apprendre les langues"
+      image: folio-eschool.jpg
+      techno: "iOS · Android · Web"
+      texte: "Anglais, français, allemand et turc avec des experts natifs, sur iOS, Android et le web, avec une architecture en microservices, réalisée avec des partenaires allemands."
+      liens:
+        - { label: "Voir le code", url: "https://github.com/aroldjoutsop/E-SCHOOL-V2-LANGINGPAGE" }
+- groupe: Plateformes web
+  items:
+    - titre: "NKWEL Web, le lien avec vos partenaires locaux"
+      image: nkwel-web.jpg
+      techno: "Web · paiement"
+      texte: "Commander, faire son marché, réserver un service, inscrire ses enfants à l'école ou se faire livrer en moto-taxi, avec paiement sécurisé."
+      liens:
+        - { label: "Voir le site", url: "https://nkwel.com/" }
+    - titre: "Postora, la gestion des réseaux sociaux"
+      image: postora.jpg
+      techno: "SaaS · IA"
+      texte: "Publier sur plusieurs réseaux depuis un seul tableau de bord, suivre les statistiques et recevoir des recommandations de l'IA."
+      liens: []
+    - titre: "NH Guide, l'aide humanitaire en ligne"
+      image: nhguide.jpg
+      techno: Plateforme sociale
+      texte: "Hébergements d'urgence, accès au logement et cours d'accompagnement, en collaboration avec le gouvernement américain."
+      liens:
+        - { label: "Voir le site", url: "https://app.nhguide.org/" }
+    - titre: "Sayes Performance, gérer un centre sportif"
+      image: sayes.jpg
+      techno: Gestion
+      texte: "Plateforme de gestion d'une salle qui entraîne des athlètes professionnels, avec des partenaires turcs."
+      liens:
+        - { label: "Voir le site", url: "https://www.sayesperformance.se/en" }
+    - titre: "Cinezeph, une plateforme de streaming"
+      image: cinezeph.jpg
+      techno: Streaming
+      texte: "Films et séries par catégorie, bandes-annonces automatiques, reprise de lecture, liste personnelle et chaînes en direct (en cours de développement)."
+      liens:
+        - { label: "Voir le site", url: "https://cinezeph.vercel.app/" }
+- groupe: Vote en ligne et Mobile Money
+  items:
+    - titre: "Bal UAO, l'élection du roi et de la reine"
+      image: bal-uao.jpg
+      techno: Mobile Money
+      texte: "Vote avec paiement Mobile Money, vote sécurisé et résultats en direct pour le bal de l'Université Alassane Ouattara."
+      liens:
+        - { label: "Voir le site", url: "https://vote-uao.netlify.app/" }
+    - titre: "VotezPCO, le vote en ligne transparent"
+      image: votezpco.jpg
+      techno: Vote sécurisé
+      texte: "Système de vote sûr et transparent pour les élections PCO, conçu avec le comité étudiant de l'Université Alassane Ouattara."
+      liens:
+        - { label: "Voir le site", url: "https://votezpco.foliotsa.net/" }
+- groupe: Sites vitrines
+  items:
+    - titre: "Foliotsa, étudier à l'étranger"
+      image: foliotsa.jpg
+      techno: Site vitrine
+      texte: "Le site de Folio Travel & Education Services, l'agence qui accompagne les étudiants africains vers les études à l'étranger."
+      liens:
+        - { label: "Voir le site", url: "https://foliotsa.net/" }
+    - titre: "Folio Disticaret, le matériel agricole"
+      image: folio-disticaret.jpg
+      techno: Site vitrine
+      texte: "Un site vitrine pour une entreprise du secteur agricole : machines, tracteurs et équipements."
+      liens: []

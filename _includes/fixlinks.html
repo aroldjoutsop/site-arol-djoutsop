@@ -1,0 +1,4 @@
+{%- capture hb %}href="{{ site.baseurl }}/{% endcapture -%}{%- capture sb %}src="{{ site.baseurl }}/{% endcapture -%}
+{%- assign out = include.html | replace: 'href="//', 'href="§§' | replace: 'src="//', 'src="§§' | replace: 'href="/', hb | replace: 'src="/', sb -%}
+{%- if site.baseurl != "" -%}{%- capture d1 %}href="{{ site.baseurl }}{{ site.baseurl }}/{% endcapture -%}{%- capture d2 %}src="{{ site.baseurl }}{{ site.baseurl }}/{% endcapture -%}{%- assign out = out | replace: d1, hb | replace: d2, sb -%}{%- endif -%}
+{{ out | replace: 'href="§§', 'href="//' | replace: 'src="§§', 'src="//' }}

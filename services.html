@@ -1,0 +1,49 @@
+---
+layout: page
+title: Services
+permalink: /services/
+hero: /assets/img/arol-hero.jpg
+description: Sites web, applications mobiles, SEO, déploiement, design et IA. Les services d'Arol Djoutsop pour les entreprises, écoles et organisations.
+---
+{%- assign S = site.data.site -%}
+<p>Vous avez une entreprise, une école, une association ou un projet d'événement, et vous voulez un outil numérique qui travaille vraiment pour vous ? Je conçois, je construis et je mets en ligne des sites et des applications sur mesure, puis je vous aide à les faire connaître.</p>
+
+<h2>Pour qui ?</h2>
+<ul>
+  <li><strong>Les entreprises et commerces</strong> qui veulent être trouvés sur Google, vendre en ligne ou recevoir des paiements Orange Money et MTN MoMo.</li>
+  <li><strong>Les écoles et centres de formation</strong> qui veulent présenter leurs offres, gérer les inscriptions ou proposer des cours en ligne.</li>
+  <li><strong>Les organisateurs d'événements</strong> qui veulent un vote en ligne payé par Mobile Money, transparent et fiable.</li>
+  <li><strong>Les ONG, cliniques et associations</strong> qui ont besoin d'un site clair, rapide et simple à tenir à jour.</li>
+</ul>
+
+<h2>Ce que je peux faire pour vous</h2>
+<div class="ad-svc-grid">
+  {%- for svc in site.data.services %}
+  <div class="ad-svc">
+    <span class="ad-cat-icon is-sm" style="background:{{ svc.color }}">{% include cat-icon.html id=svc.cat size=22 %}</span>
+    <h3>{{ svc.titre }}</h3>
+    <p>{{ svc.texte }}</p>
+    <ul class="ad-svc-points">{% for pt in svc.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+  </div>
+  {%- endfor %}
+</div>
+
+<h2>Comment on travaille ensemble</h2>
+<ol>
+  <li><strong>On échange</strong> : vous me présentez votre projet, vos objectifs et vos délais, par WhatsApp, par e-mail ou en rendez-vous.</li>
+  <li><strong>Je vous propose une solution</strong> : ce qu'il faut construire, les étapes et le budget, par écrit et sans jargon.</li>
+  <li><strong>Je vous montre une maquette</strong> pour valider l'apparence et le parcours avant de développer.</li>
+  <li><strong>Je développe et je teste</strong> sur ordinateur et sur téléphone, avec des points réguliers.</li>
+  <li><strong>Je mets en ligne</strong> et je vous forme pour que vous soyez autonome.</li>
+  <li><strong>Je reste disponible</strong> pour la maintenance, les évolutions et le référencement.</li>
+</ol>
+
+<h2>Ce que vous obtenez</h2>
+<ul>
+  <li>Un outil moderne, rapide et adapté au téléphone, là où se trouvent vos clients.</li>
+  <li>Un code propre, hébergé de façon fiable, et des accès qui restent les vôtres.</li>
+  <li>Des explications claires à chaque étape, pour décider en connaissance de cause.</li>
+</ul>
+
+<h2>Parlons de votre projet</h2>
+<p>Chaque projet est différent, alors je préfère vous faire une proposition adaptée plutôt qu'un prix au hasard. Écrivez-moi sur <a href="{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}" target="_blank" rel="noopener">WhatsApp ({{ S.telephone_affiche }})</a> ou par e-mail à <a href="mailto:{{ S.email }}">{{ S.email }}</a>. Vous pouvez aussi voir mes réalisations sur <a href="{{ '/realisations/' | relative_url }}">cette page</a> ou sur <a href="{{ S.portfolio }}" target="_blank" rel="noopener">mon site</a>.</p>
