@@ -1,0 +1,25 @@
+{%- assign S = site.data.site -%}
+<aside class="ad-promo{% if include.alt %} is-alt{% endif %}" aria-label="Travailler avec Arol Djoutsop">
+  <a class="ad-promo-hit" href="{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}" target="_blank" rel="noopener" aria-label="Écrire à Arol Djoutsop sur WhatsApp"></a>
+  <div class="ad-promo-top">
+    <div class="ad-promo-brand">
+      <span class="ad-promo-logo"><img src="{{ '/assets/img/logo-mark.png' | relative_url }}" alt="" width="40" height="40"></span>
+      <span><strong>Arol Djoutsop</strong><small>Ingénieur logiciel et IA</small></span>
+    </div>
+    <div class="ad-promo-title">
+      {%- if include.alt %}
+      <strong>Un projet de site ou d'application ?</strong>
+      <span>Parlons-en, je vous réponds personnellement</span>
+      {%- else %}
+      <strong>Votre site ou votre application, de l'idée à la mise en ligne</strong>
+      <span>Conception, développement, paiement Mobile Money et référencement</span>
+      {%- endif %}
+    </div>
+    <img class="ad-promo-photo" src="{{ '/assets/img/arol-hero.jpg' | relative_url }}" alt="" width="120" height="120" loading="lazy">
+  </div>
+  <ul class="ad-promo-band">
+    <li>Sites web</li><li>Applications mobiles</li><li>Mobile Money</li><li>SEO et IA</li>
+  </ul>
+  <div class="ad-promo-bar">{% include icon.html n="wa" size=20 %} Écrivez-moi sur WhatsApp : {{ S.telephone_affiche }}</div>
+  <div class="ad-promo-foot"><span>Des outils numériques clairs, pensés pour vos clients</span><span>aroldjoutsop.tech</span></div>
+</aside>

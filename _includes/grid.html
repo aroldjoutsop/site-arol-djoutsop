@@ -1,13 +1,17 @@
-{%- comment -%} Grille paginée : include.posts, include.id {%- endcomment -%}
-{%- assign per = site.par_page | default: 9 -%}
+{%- comment -%} Grille d'articles en mosaïque : include.posts, include.per (par page), include.nopager {%- endcomment -%}
 {%- assign total = include.posts | size -%}
+{%- if include.nopager -%}{%- assign per = total | plus: 1 -%}{%- else -%}{%- assign per = include.per | default: site.par_page | default: 9 -%}{%- endif -%}
 {%- assign pages = total | plus: per | minus: 1 | divided_by: per -%}{%- if pages < 1 -%}{%- assign pages = 1 -%}{%- endif -%}
-<div class="ad-grid" data-articles>
-{%- for p in include.posts -%}{%- assign pg = forloop.index0 | divided_by: per | plus: 1 -%}{% include card.html p=p page=pg %}{%- endfor -%}
+<div class="ad-paged" data-paged data-pages="{{ pages }}">
+<div class="ad-grid is-masonry" data-articles>
+{%- for q in include.posts -%}{%- assign pg = forloop.index0 | divided_by: per | plus: 1 -%}{%- assign hv = forloop.index0 | modulo: 5 -%}{% include card.html p=q page=pg h=hv %}{%- endfor -%}
 </div>
 {%- if total == 0 -%}<p class="ad-empty">Aucun article pour le moment. Revenez bientôt.</p>{%- endif -%}
-<nav class="ad-pager{% if pages < 2 %} is-single{% endif %}" data-pager data-pages="{{ pages }}" aria-label="Pages d'articles">
+{%- unless include.nopager %}
+<nav class="ad-pager{% if pages < 2 %} is-single{% endif %}" data-pager aria-label="Pages d'articles">
   <button class="ad-btn ad-btn-ghost" data-prev disabled>{% include icon.html n="right" size=16 flip=true %} Précédent</button>
   <span data-page-label>Page 1 sur {{ pages }}</span>
   <button class="ad-btn" data-next>Suivant {% include icon.html n="right" size=16 %}</button>
 </nav>
+{%- endunless %}
+</div>

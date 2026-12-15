@@ -46,60 +46,58 @@
   $$("[data-close-drawer]").forEach(function (b) { b.addEventListener("click", function () { drawerOpen(false); }); });
   drawer.addEventListener("click", function (e) { if (e.target === drawer) drawerOpen(false); });
 
-  /* Articles : filtre par catégorie (via #categorie) et pagination */
-  var grid = $("[data-articles]");
-  var pager = $("[data-pager]");
-  var cards = grid ? $$(".ad-card", grid) : [];
-  var pages = pager ? +pager.getAttribute("data-pages") : 1;
-  var page = 1, filter = "all";
-  var labels = {};
-  $$(".ad-topic").forEach(function (t) { labels[t.getAttribute("data-filter")] = $(".ad-topic-label", t).textContent; });
-  $$(".ad-nav a, .ad-drawer nav a").forEach(function (a) { var h = (a.getAttribute("href") || "").split("#")[1]; if (h && !labels[h]) labels[h] = a.textContent; });
-  function render() {
-    if (!grid) return;
-    var list = cards.filter(function (c) { return filter === "all" || c.getAttribute("data-cat") === filter; });
-    cards.forEach(function (c) { c.hidden = true; });
-    if (filter === "all") {
-      list.forEach(function (c) { c.hidden = +c.getAttribute("data-page") !== page; });
-      pager.hidden = false;
-      pager.classList.toggle("is-single", pages < 2);
-      $("[data-page-label]", pager).textContent = "Page " + page + " sur " + pages;
-      $("[data-prev]", pager).disabled = page === 1;
-      $("[data-next]", pager).disabled = page === pages;
-    } else {
-      list.forEach(function (c) { c.hidden = false; });
-      pager.hidden = true;
-    }
-    list.forEach(function (c) { if (!c.hidden) c.classList.add("is-in"); });
-    var state = $("[data-filter-state]");
-    if (state) state.hidden = filter === "all";
-    if (state && filter !== "all") $("[data-filter-label]").textContent = list.length + " article" + (list.length > 1 ? "s" : "") + " · " + (labels[filter] || "");
-    $$(".ad-topic").forEach(function (t) { t.classList.toggle("is-active", t.getAttribute("data-filter") === filter); });
-    $$(".ad-nav a").forEach(function (a) { a.classList.toggle("is-active", filter !== "all" && (a.getAttribute("href") || "").split("#")[1] === filter); });
+  /* Grilles d'articles : mosaïque et pagination indépendante par bloc */
+  function masonry(grid) {
+    if (!grid || !grid.classList.contains("is-masonry")) return;
+    var cs = getComputedStyle(grid);
+    var row = parseFloat(cs.gridAutoRows) || 4;
+    var gap = parseFloat(cs.columnGap) || 28;
+    var one = cs.gridTemplateColumns.split(" ").length < 2;
+    $$(".ad-card", grid).forEach(function (c) {
+      if (c.hidden) return;
+      c.style.gridRowEnd = "";
+      if (one) return;
+      var h = c.getBoundingClientRect().height;
+      c.style.gridRowEnd = "span " + Math.ceil((h + gap) / row);
+    });
+    grid.classList.toggle("is-laid", !one);
   }
-  var catIds = {};
-  cards.forEach(function (c) { catIds[c.getAttribute("data-cat")] = true; });
+  var blocks = $$("[data-paged]").map(function (box) {
+    var grid = $("[data-articles]", box), pager = $("[data-pager]", box);
+    var st = { box: box, grid: grid, pager: pager, cards: grid ? $$(".ad-card", grid) : [], pages: +box.getAttribute("data-pages") || 1, page: 1 };
+    st.render = function () {
+      st.cards.forEach(function (c) { c.hidden = +c.getAttribute("data-page") !== st.page; if (!c.hidden) c.classList.add("is-in"); });
+      if (pager) {
+        pager.classList.toggle("is-single", st.pages < 2);
+        $("[data-page-label]", pager).textContent = "Page " + st.page + " sur " + st.pages;
+        $("[data-prev]", pager).disabled = st.page === 1;
+        $("[data-next]", pager).disabled = st.page === st.pages;
+      }
+      masonry(grid);
+    };
+    function go(d) { var n = st.page + d; if (n < 1 || n > st.pages) return; st.page = n; st.render(); scrollToEl(box.closest("section") || box); }
+    if (pager) {
+      $("[data-prev]", pager).addEventListener("click", function () { go(-1); });
+      $("[data-next]", pager).addEventListener("click", function () { go(1); });
+    }
+    $$("img", grid || box).forEach(function (im) { if (!im.complete) im.addEventListener("load", function () { masonry(grid); }); });
+    st.render();
+    return st;
+  });
+  var relay;
+  function relayout() { clearTimeout(relay); relay = setTimeout(function () { blocks.forEach(function (b) { masonry(b.grid); }); }, 80); }
+  window.addEventListener("resize", relayout);
+  window.addEventListener("load", relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
   function openAcc(id) { var d = document.getElementById(id); if (d && d.tagName === "DETAILS") { d.open = true; return d; } return null; }
-  // Traite un #ancre de la page d'accueil. Renvoie true si géré.
+  // Traite un #ancre de la page courante. Renvoie true si géré.
   function handleHash(hash, smooth) {
     if (!hash) return false;
     var acc = openAcc(hash);
     if (acc) { if (smooth) scrollToEl(acc); else acc.scrollIntoView(); return true; }
-    if (!grid) return false;
-    if (catIds[hash] || hash === "articles") {
-      filter = catIds[hash] ? hash : "all"; page = 1; render();
-      var target = document.getElementById("articles") || grid;
-      if (smooth) scrollToEl(target); else target.scrollIntoView();
-      return true;
-    }
     return false;
   }
-  if (pager) {
-    $("[data-prev]", pager).addEventListener("click", function () { if (page > 1) { page--; render(); scrollToEl(document.getElementById("articles") || grid); } });
-    $("[data-next]", pager).addEventListener("click", function () { if (page < pages) { page++; render(); scrollToEl(document.getElementById("articles") || grid); } });
-  }
-  render();
 
   // Liens vers une ancre de la page courante (ex. index.html#mobile depuis l'accueil)
   function samePage(a) {
@@ -140,6 +138,27 @@
     $("[data-subscribe-note]").hidden = false;
     window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Inscription au blog") + "&body=" + encodeURIComponent(body);
   });
+
+  /* Commentaires : mise en forme et envoi par e-mail */
+  var cform = $("[data-comment-form]");
+  if (cform) {
+    var ta = cform.message;
+    $$("[data-wrap],[data-prefix]", cform).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var a = ta.selectionStart, z = ta.selectionEnd, v = ta.value, sel = v.slice(a, z);
+        var w = b.getAttribute("data-wrap"), pre = b.getAttribute("data-prefix"), out;
+        out = w ? w + (sel || "texte") + w : pre + (sel || "");
+        ta.value = v.slice(0, a) + out + v.slice(z); ta.focus();
+        ta.selectionStart = a + (w ? w.length : out.length); ta.selectionEnd = a + out.length - (w ? w.length : 0);
+      });
+    });
+    cform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var titre = (($(".ad-post h1") || {}).textContent || document.title).trim();
+      var body = "Article : " + titre + "\n" + location.href.split("#")[0] + "\n\nNom : " + cform.nom.value.trim() + "\nE-mail : " + cform.email.value.trim() + (cform.site.value.trim() ? "\nSite web : " + cform.site.value.trim() : "") + "\n\n" + ta.value.trim() + "\n";
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Commentaire : " + titre) + "&body=" + encodeURIComponent(body);
+    });
+  }
 
   /* Partage d'un article */
   var shareBox = $("[data-share-box]");

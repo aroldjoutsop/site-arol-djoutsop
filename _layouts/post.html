@@ -4,56 +4,76 @@ layout: default
 {%- assign S = site.data.site -%}{%- assign art = page -%}
 {%- assign c = site.data.cats | where: "id", art.categorie | first -%}
 {%- assign catlink = '/categorie/' | append: art.categorie | append: '/' | relative_url -%}
+{%- assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign mi = art.date | date: "%-m" | minus: 1 -%}
 <div class="ad-container ad-post-wrap">
   <article class="ad-post" data-reveal>
     <h1>{{ art.title }}</h1>
     <div class="ad-post-meta">
+      <span>{% include icon.html n="cal" size=17 %} Publié le : {{ art.date | date: "%-d" }} {{ mois[mi] }} {{ art.date | date: "%Y - %H:%M" }}</span>
       <a href="{{ '/auteur/arol-djoutsop/' | relative_url }}"><img src="{{ '/assets/img/arol-avatar.jpg' | relative_url }}" alt="" width="30" height="30"> <strong>{{ S.auteur }}</strong></a>
       <span>{% include icon.html n="clock" size=17 %} {{ art.minutes | default: 3 }} Min de lecture</span>
       {%- assign lv = art.niveau | default: 1 -%}
       <span>{% include icon.html n="award" size=17 %} Difficulté <span class="ad-stars" aria-label="{{ lv }} sur 3">{% for i in (1..3) %}{% if i <= lv %}{% include icon.html n="star" on=true %}{% else %}{% include icon.html n="star" %}{% endif %}{% endfor %}</span></span>
     </div>
     <div class="ad-post-cover">{% include cover.html p=art big=true %}</div>
+    {% include promo.html %}
     <div class="ad-post-body">{% include fixlinks.html html=content %}</div>
     <div class="ad-post-tax">
       <p><span>Dans la catégorie :</span> <a href="{{ catlink }}" class="ad-pill is-inline" style="background:{{ c.color }}">{{ c.label }}</a></p>
       {%- if art.tag and art.tag != "" %}<p><span>Taggé dans :</span> <span class="ad-tag">{% include icon.html n="tag" size=14 %} {{ art.tag }}</span></p>{% endif %}
     </div>
+    {% include promo.html alt=true %}
     {% include share.html titre="Partager l'article :" %}
-    <aside class="ad-author">
-      <img src="{{ '/assets/img/arol-avatar.jpg' | relative_url }}" alt="" width="72" height="72">
-      <div>
-        <strong><a href="{{ '/auteur/arol-djoutsop/' | relative_url }}">{{ S.auteur }}</a></strong>
-        <p>Ingénieur logiciel et IA au Cameroun. Je conçois des sites, des applications mobiles et des outils sur mesure, avec paiement Mobile Money quand il le faut.</p>
-        <div class="ad-author-links">
-          <a href="{{ S.portfolio }}" target="_blank" rel="noopener">Voir mon site {% include icon.html n="ext" size=14 %}</a>
-          <a href="{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}" target="_blank" rel="noopener">Me parler de votre projet {% include icon.html n="right" size=14 %}</a>
-        </div>
-      </div>
-    </aside>
   </article>
 
   {%- assign same = site.posts | where: "categorie", art.categorie | where_exp: "x", "x.url != art.url" -%}
   {%- assign others = site.posts | where_exp: "x", "x.categorie != art.categorie" -%}
   <aside class="ad-more" data-reveal>
-    <h3>Plus dans cette catégorie <a href="{{ catlink }}" class="ad-pill is-inline" style="background:{{ c.color }}">{{ c.label }}</a></h3>
+    <div class="ad-more-head">
+      <span class="ad-more-icon" style="background:{{ c.color }}">{% include icon.html n="tag" size=24 %}</span>
+      <div><small>Plus dans cette catégorie</small><strong>{{ c.label }}</strong></div>
+      <a href="{{ catlink }}" class="ad-btn">Voir tous les articles</a>
+    </div>
     <ol>
       {%- assign k = 0 -%}
-      {%- for x in same limit: 4 -%}{%- assign k = k | plus: 1 -%}{%- assign xc = site.data.cats | where: "id", x.categorie | first -%}
-      <li><span class="ad-more-n" style="background:{{ xc.color }}">{{ k }}</span><a href="{{ x.url | relative_url }}">{{ x.title }}</a></li>
+      {%- for x in same limit: 5 -%}{%- assign k = k | plus: 1 -%}
+      <li><span class="ad-more-n">{{ k }}</span><a href="{{ x.url | relative_url }}">{{ x.title }}</a></li>
       {%- endfor -%}
-      {%- if k < 3 -%}{%- for x in others -%}{%- if k >= 4 %}{% break %}{% endif -%}{%- assign k = k | plus: 1 -%}{%- assign xc = site.data.cats | where: "id", x.categorie | first -%}
-      <li><span class="ad-more-n" style="background:{{ xc.color }}">{{ k }}</span><a href="{{ x.url | relative_url }}">{{ x.title }}</a></li>
-      {%- endfor -%}{%- endif -%}
+      {%- for x in others -%}{%- if k >= 5 %}{% break %}{% endif -%}{%- assign k = k | plus: 1 -%}
+      <li><span class="ad-more-n">{{ k }}</span><a href="{{ x.url | relative_url }}">{{ x.title }}</a></li>
+      {%- endfor -%}
     </ol>
-    <a href="{{ catlink }}" class="ad-btn ad-btn-ghost">Voir tous les articles {% include icon.html n="right" size=16 %}</a>
   </aside>
-</div>
 
-{%- assign rest = site.posts | where_exp: "x", "x.url != art.url" -%}
-{%- assign pop = rest | where: "populaire", true -%}
-{%- assign nonpop = rest | where_exp: "x", "x.populaire != true" | where_exp: "x", "x.categorie != art.categorie" -%}
-<section class="ad-container ad-section">
-  <h3 class="ad-title">{% include icon.html n="sparkle" %} Articles populaires</h3>
-  <div class="ad-grid">{%- assign k = 0 -%}{%- for x in pop -%}{%- if k >= 3 %}{% break %}{% endif %}{%- assign k = k | plus: 1 -%}{% include card.html p=x %}{%- endfor -%}{%- for x in nonpop -%}{%- if k >= 3 %}{% break %}{% endif %}{%- assign k = k | plus: 1 -%}{% include card.html p=x %}{%- endfor -%}</div>
-</section>
+  <section class="ad-comments" id="commentaires" data-reveal>
+    <div class="ad-comments-head">
+      <a href="{{ '/' | relative_url }}#ad-sub-email" class="ad-comments-sub">{% include icon.html n="mail" size=16 %} S'abonner</a>
+      <span>{% include icon.html n="dots" size=16 %}</span>
+    </div>
+    <form class="ad-comment-form" data-comment-form>
+      <div class="ad-comment-box">
+        <img src="{{ '/assets/img/arol-avatar.jpg' | relative_url }}" alt="" width="40" height="40" class="ad-comment-avatar is-guest">
+        <div class="ad-comment-editor">
+          <label class="ad-sr" for="ad-comment-text">Votre commentaire</label>
+          <textarea id="ad-comment-text" name="message" rows="4" placeholder="Soyez le premier à commenter !" required></textarea>
+          <div class="ad-comment-tools" aria-label="Mise en forme">
+            <button type="button" data-wrap="**" title="Gras"><b>B</b></button>
+            <button type="button" data-wrap="_" title="Italique"><i>I</i></button>
+            <button type="button" data-wrap="~~" title="Barré"><s>S</s></button>
+            <button type="button" data-prefix="- " title="Liste">•</button>
+            <button type="button" data-prefix="> " title="Citation">❝</button>
+          </div>
+        </div>
+      </div>
+      <div class="ad-comment-fields">
+        <label><span class="ad-sr">Nom</span><input name="nom" placeholder="Nom*" required autocomplete="name"></label>
+        <label><span class="ad-sr">E-mail</span><input name="email" type="email" placeholder="E-mail*" required autocomplete="email"></label>
+        <label><span class="ad-sr">Site web</span><input name="site" type="url" placeholder="Site web" autocomplete="url"></label>
+        <button type="submit" class="ad-btn">Publier le commentaire</button>
+      </div>
+      <p class="ad-comment-note">Votre messagerie s'ouvre avec votre commentaire prêt à m'envoyer. Je le publie après lecture.</p>
+    </form>
+    <p class="ad-comments-count"><strong>0</strong> Commentaires</p>
+  </section>
+</div>

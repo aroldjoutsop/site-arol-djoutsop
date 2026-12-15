@@ -1,5 +1,5 @@
 {%- assign p = include.p -%}{%- assign c = site.data.cats | where: "id", p.categorie | first -%}
-<article class="ad-card" data-cat="{{ p.categorie }}"{% if include.page %} data-page="{{ include.page }}"{% endif %} data-reveal>
+<article class="ad-card{% if include.h %} is-h{{ include.h }}{% endif %}" data-cat="{{ p.categorie }}"{% if include.page %} data-page="{{ include.page }}"{% endif %} data-reveal>
   <a class="ad-card-hit" href="{{ p.url | relative_url }}" aria-label="{{ p.title | escape }}"></a>
   <div class="ad-card-media">{% include cover.html p=p %}<a class="ad-pill is-link" href="{{ '/categorie/' | append: p.categorie | append: '/' | relative_url }}" style="background:{{ c.color }}">{{ c.label }}</a></div>
   <div class="ad-card-body">

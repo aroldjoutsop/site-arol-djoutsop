@@ -27,12 +27,15 @@ layout: default
 
 <section class="ad-container ad-section" id="sujets">
   <h3 class="ad-title">{% include icon.html n="sparkle" %} Sujets populaires</h3>
+  {%- assign keys = "" -%}
+  {%- for c in site.data.cats -%}{%- assign n = site.posts | where: "categorie", c.id | size | plus: 100 -%}{%- assign keys = keys | append: n | append: "|" | append: c.id | append: "," -%}{%- endfor -%}
+  {%- assign keys = keys | split: "," | sort | reverse -%}
   <div class="ad-topics" data-reveal>
     <div class="ad-topics-list">
-      {%- for c in site.data.cats limit: 5 -%}
-      {%- assign n = site.posts | where: "categorie", c.id | size -%}
+      {%- for k in keys limit: 5 -%}
+      {%- assign kk = k | split: "|" -%}{%- assign c = site.data.cats | where: "id", kk[1] | first -%}{%- assign n = kk[0] | minus: 100 -%}
       <a href="{{ '/categorie/' | append: c.id | append: '/' | relative_url }}" class="ad-topic">
-        <span class="ad-topic-badge" style="background:{{ c.color }}">{% include cat-icon.html id=c.id size=30 %}<span class="ad-topic-count">{{ n }}</span></span>
+        <span class="ad-topic-badge" style="background:{{ c.color }}">{% include icon.html n="tag" size=30 %}<span class="ad-topic-count">{{ n }}</span></span>
         <span class="ad-topic-label">{{ c.label }}</span>
       </a>
       {%- endfor -%}
@@ -44,15 +47,13 @@ layout: default
 
 <section class="ad-container ad-section" id="articles">
   <div class="ad-section-head"><h3 class="ad-title">{% include icon.html n="sparkle" %} Articles récents</h3></div>
-  {% include grid.html posts=site.posts %}
+  {% include grid.html posts=site.posts nopager=true %}
 </section>
 
 {%- assign pop = site.posts | where: "populaire", true -%}
-{%- if pop.size > 0 %}
+{%- assign autres = site.posts | where_exp: "x", "x.populaire != true" -%}
+{%- assign classement = pop | concat: autres -%}
 <section class="ad-container ad-section" id="populaires">
   <h3 class="ad-title">{% include icon.html n="sparkle" %} Articles populaires</h3>
-  <div class="ad-grid">{% for p in pop limit: 3 %}{% include card.html p=p %}{% endfor %}</div>
+  {% include grid.html posts=classement per=12 %}
 </section>
-{%- endif %}
-
-{% include cta.html %}
