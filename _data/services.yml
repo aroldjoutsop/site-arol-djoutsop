@@ -19,9 +19,9 @@
 - id: devops
   cat: devops
   color: "#2363c4"
-  titre: "Déploiement et maintenance"
-  texte: "Une mise en ligne fiable et un suivi dans la durée : cloud, VPS, intégration et livraison continues."
-  points: ["Cloud & VPS", "CI/CD", "Suivi & support"]
+  titre: "DevOps et cybersécurité"
+  texte: "Une infrastructure fiable et protégée : cloud et serveurs, intégration et livraison continues, sécurisation des applications et suivi dans la durée."
+  points: ["Cloud & CI/CD", "Cybersécurité", "Suivi & support"]
 - id: design
   cat: design
   color: "#12898f"
@@ -31,6 +31,6 @@
 - id: ia
   cat: ia
   color: "#6e3fc9"
-  titre: "Intelligence artificielle appliquée"
-  texte: "Intégrer l'IA dans vos produits par API, et automatiser les tâches répétitives de votre équipe."
-  points: ["API d'IA", "Automatisation", "Assistants"]
+  titre: "Automatisation et IA"
+  texte: "Automatiser les tâches répétitives de votre équipe et intégrer l'IA dans vos outils et vos produits."
+  points: ["Automatisation", "API d'IA", "Assistants"]

@@ -4,11 +4,11 @@ permalink: /a-propos/
 hero: /assets/img/arol.jpg
 description: Qui est Arol Djoutsop, ingénieur logiciel et IA au Cameroun, et pourquoi ce blog existe.
 ---
-Je m'appelle **Arol Djoutsop**. Je suis ingénieur logiciel et IA, basé au Cameroun. Je conçois et je développe des sites web, des applications mobiles et des plateformes web pour des entreprises, des écoles et des organisations, au Cameroun et à l'international.
+Je m'appelle **Arol Djoutsop**. Je suis ingénieur logiciel et IA, basé au Cameroun. Je conçois, je sécurise et j'automatise des systèmes numériques (sites, applications mobiles et web, infrastructure DevOps, automatisations par l'IA) pour des entreprises, des écoles et des organisations, au Cameroun et à l'international.
 
 ## Pourquoi ce blog ?
 
-Beaucoup d'entrepreneurs et de responsables veulent un site ou une application, mais ne savent pas par où commencer, combien prévoir ni à qui faire confiance. J'ai créé ce blog pour partager, simplement, ce que j'apprends en construisant des projets réels : les bons choix, les erreurs à éviter et les étapes qui comptent.
+Beaucoup d'entrepreneurs et de responsables veulent un site, une application ou des outils numériques plus sûrs et plus automatisés, mais ne savent pas par où commencer, combien prévoir ni à qui faire confiance. J'ai créé ce blog pour partager, simplement, ce que j'apprends en construisant des projets réels : les bons choix, les erreurs à éviter et les étapes qui comptent.
 
 ## Ma mission
 
@@ -30,7 +30,9 @@ Je crois que les meilleures solutions pour l'Afrique se construisent ici, avec l
 - Sites web modernes et adaptés au téléphone
 - Applications mobiles Android et iPhone
 - Applications web et plateformes sur mesure
-- Mise en ligne, hébergement et maintenance
+- DevOps : mise en ligne, hébergement, intégration continue et maintenance
+- Cybersécurité : protection des serveurs, des applications et des données
+- Automatisation par l'IA : tâches répétitives, assistants et intégrations
 - Référencement sur Google et dans les IA (SEO et GEO)
 - Design, motion design et vidéo
 

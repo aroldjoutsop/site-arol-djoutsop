@@ -45,7 +45,7 @@ collections:
           - { label: "SEO & GEO", value: seo }
           - { label: "Études de cas", value: cas }
           - { label: "IA", value: ia }
-          - { label: "Déploiement", value: devops }
+          - { label: "DevOps & sécurité", value: devops }
       - { label: "Image de couverture", name: image, widget: image, required: false, hint: "Facultatif. Sans image, une illustration aux couleurs de la catégorie s'affiche." }
       - { label: "Crédit photo", name: credit, widget: string, required: false, hint: "Ex. Pexels. Affiché sous l'image de l'article." }
       - { label: "Lien du crédit photo", name: credit_url, widget: string, required: false, hint: "Adresse de la page de la photo." }

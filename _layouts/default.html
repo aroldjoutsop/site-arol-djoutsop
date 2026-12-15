@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {%- assign S = site.data.site -%}
 {%- capture wa %}{{ S.whatsapp }}?text={{ S.whatsapp_message | url_encode }}{% endcapture -%}
-{%- if page.title and page.url != "/" -%}{%- capture ptitle %}{{ page.title }} · {{ site.title }}{% endcapture -%}{%- else -%}{%- capture ptitle %}{{ site.title }} · Sites, applications, Mobile Money et SEO{% endcapture -%}{%- endif -%}
+{%- if page.title and page.url != "/" -%}{%- capture ptitle %}{{ page.title }} · {{ site.title }}{% endcapture -%}{%- else -%}{%- capture ptitle %}{{ site.title }} · Systèmes numériques, DevOps, cybersécurité et IA{% endcapture -%}{%- endif -%}
 {%- assign pdesc = page.extrait | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 180 -%}
 {%- if page.image and page.image != "" -%}{%- assign pimg = page.image -%}{%- else -%}{%- assign pimg = "/assets/img/arol-hero.jpg" -%}{%- endif -%}
 <html lang="fr">
@@ -73,7 +73,7 @@
       <details class="ad-acc" id="a-propos">
         <summary>À propos <span class="ad-acc-icon">{% include icon.html n="plus" size=18 %}</span></summary>
         <div class="ad-acc-body">
-          <p>Je suis Arol Djoutsop, ingénieur logiciel et IA basé au Cameroun. Sur ce blog, je partage ce que j'apprends en construisant des sites, des applications et des outils pour des entreprises, des écoles et des organisations.</p>
+          <p>Je suis Arol Djoutsop, ingénieur logiciel et IA basé au Cameroun. Sur ce blog, je partage ce que j'apprends en construisant des systèmes numériques (sites, applications, DevOps, cybersécurité, automatisation par l'IA) pour des entreprises, des écoles et des organisations.</p>
           <ul class="ad-acc-links">
             <li><a href="{{ '/a-propos/' | relative_url }}">Ma mission et mes valeurs</a></li>
             <li><a href="{{ '/auteur/arol-djoutsop/' | relative_url }}">Tous mes articles</a></li>

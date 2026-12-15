@@ -19,8 +19,8 @@
 - id: ia
   label: IA
   color: "#6e3fc9"
-  description: "L'intelligence artificielle au service des petites entreprises : des usages simples et utiles, ce qu'on peut automatiser, et les limites à connaître."
+  description: "L'IA et l'automatisation au service des petites entreprises : des usages simples et utiles, ce qu'on peut automatiser, et les limites à connaître."
 - id: devops
-  label: Déploiement
+  label: DevOps & sécurité
   color: "#2363c4"
-  description: "Nom de domaine, hébergement, mises à jour et sauvegardes : mettre son site ou son application en ligne et le garder en bonne santé, sans stress."
+  description: "Nom de domaine, hébergement, mises à jour, sauvegardes et sécurité : mettre vos systèmes en ligne, les protéger et les garder en bonne santé, sans stress."

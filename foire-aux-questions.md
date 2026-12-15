@@ -9,7 +9,7 @@ Voici les réponses aux questions qu'on me pose le plus souvent. Si la vôtre n'
 
 <details class="ad-faq">
 <summary>À qui s'adresse ce blog ?</summary>
-<p>Aux entrepreneurs, commerçants, écoles, associations et organisateurs d'événements qui veulent un site, une application ou une meilleure présence en ligne, et qui veulent comprendre avant de se lancer.</p>
+<p>Aux entrepreneurs, commerçants, écoles, associations et organisateurs d'événements qui veulent un site, une application, des systèmes numériques plus sûrs ou des tâches automatisées par l'IA, et qui veulent comprendre avant de se lancer.</p>
 </details>
 <details class="ad-faq">
 <summary>Que veulent dire les étoiles de difficulté ?</summary>
