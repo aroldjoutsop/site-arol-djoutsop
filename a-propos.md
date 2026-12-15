@@ -1,7 +1,7 @@
 ---
 title: À propos
 permalink: /a-propos/
-hero: /assets/img/arol.jpg
+hero: /assets/img/a-propos-hero.jpg
 description: Qui est Arol Djoutsop, ingénieur logiciel et IA au Cameroun, et pourquoi ce blog existe.
 ---
 Je m'appelle **Arol Djoutsop**. Je suis ingénieur logiciel et IA, basé au Cameroun. Je conçois, je sécurise et j'automatise des systèmes numériques (sites, applications mobiles et web, infrastructure DevOps, automatisations par l'IA) pour des entreprises, des écoles et des organisations, au Cameroun et à l'international.
