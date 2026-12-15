@@ -1,30 +1,36 @@
-# Le blog d'Arol Djoutsop
+# Blog d'Arol Djoutsop
 
-Blog d'Arol Djoutsop, ingénieur logiciel et IA au Cameroun : sites web, applications mobiles, paiement Mobile Money, référencement SEO et GEO, déploiement et IA.
+Blog personnel d'Arol Djoutsop, ingénieur logiciel et IA au Cameroun.
+En ligne : https://aroldjoutsop.github.io/site-arol-djoutsop/
 
-La mise en page reprend celle d'un blog existant (bandeau, en-tête en pilule, sujets populaires, grille d'articles, page d'article, pied de page en accordéon), avec le logo, le nom et les couleurs d'Arol (vert #206A35, orange #F34115). Les articles sont écrits pour ce blog.
+Le site est construit avec **Jekyll** directement par GitHub Pages (branche `main`, dossier racine) :
+chaque modification du dépôt met le blog à jour en une minute environ.
 
-Le site principal d'Arol : https://www.aroldjoutsop.tech/
+## Publier un article
 
-## Contenu du dépôt
+1. Ouvrir l'espace de publication : https://aroldjoutsop.github.io/site-arol-djoutsop/admin/
+2. Se connecter avec **Sign In Using Access Token** et un jeton GitHub « fine-grained »
+   limité à ce dépôt, avec l'autorisation **Contents : Read and write**.
+3. Cliquer sur **Articles**, puis sur **Nouveau**, remplir les champs et publier.
 
-- À la racine : le blog prêt à publier (`index.html`, `articles/`, `style.css`, `fonts/`, `sites/arol/`). Il fonctionne tel quel avec GitHub Pages.
-- `source/` : le projet Next.js qui génère le blog (basé sur ai-website-cloner-template).
+Les articles sont enregistrés dans `_posts/`, les images dans `assets/uploads/`.
 
-## Publier avec GitHub Pages
+## Organisation
 
-Settings > Pages > Build and deployment > Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+| Dossier ou fichier | Contenu |
+|---|---|
+| `_posts/` | Les articles (Markdown) |
+| `_data/site.yml` | Coordonnées, WhatsApp, réseaux sociaux |
+| `_data/cats.yml` | Les catégories, leurs couleurs et descriptions |
+| `_data/services.yml`, `_data/projets.yml` | Services et réalisations |
+| `_data/nav.yml` | Le menu |
+| `_layouts/`, `_includes/` | Les gabarits des pages |
+| `assets/` | Styles, scripts, images |
+| `admin/` | L'espace de publication |
 
-## Ajouter ou modifier un article
+## Tester sur son ordinateur
 
-Les articles sont dans `source/src/components/sites/arol/content.ts` (tableau `articles`). Chaque article a un titre, une catégorie, une image ou une illustration, un résumé, une durée de lecture et un corps fait de paragraphes, de sous-titres (`{ h: "..." }`), de listes (`{ ul: [...] }`, `{ ol: [...] }`), d'encadrés (`{ tip: "..." }`) et de liens « Lire aussi » (`{ also: "slug" }`). Dans le texte, `**gras**` et `[lien](https://...)` sont reconnus.
-
-```bash
-cd source
-npm install
-npm run dev          # aperçu sur http://localhost:3000
-npm run build        # génère out/
-node scripts/export-artifact.mjs out ../nouveau-blog   # blog statique autonome
 ```
-
-Copiez ensuite le contenu de `nouveau-blog/` à la racine du dépôt.
+gem install jekyll jekyll-paginate kramdown-parser-gfm webrick
+jekyll serve --baseurl /site-arol-djoutsop
+```
