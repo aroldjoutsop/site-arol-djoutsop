@@ -21,6 +21,8 @@ defaults:
     values: { layout: page }
   - scope: { path: "admin" }
     values: { sitemap: false }
+  - scope: { path: "google39c1cba367ad3852.html" }
+    values: { sitemap: false }
 exclude:
   - README.md
   - Gemfile
