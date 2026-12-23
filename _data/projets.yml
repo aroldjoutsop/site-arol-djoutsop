@@ -56,6 +56,20 @@
       texte: "Films et séries par catégorie, bandes-annonces automatiques, reprise de lecture, liste personnelle et chaînes en direct (en cours de développement)."
       liens:
         - { label: "Voir le site", url: "https://cinezeph.vercel.app/" }
+    - titre: "MUA-TUM, la livraison de colis en ville"
+      image: mua-tum.webp
+      techno: "Site web · deux applications"
+      texte: "Le site de MUA-TUM, un service de livraison qui relie clients, commerçants et livreurs, avec une application pour les clients et une pour les livreurs professionnels."
+      liens:
+        - { label: "Voir le site", url: "https://mua-tum.com/" }
+- groupe: Open source
+  items:
+    - titre: "AD Guardrails, des règles de qualité pour Claude Code"
+      image: ad-guardrails.webp
+      techno: "Plugin · licence MIT"
+      texte: "Un plugin open source que j'ai conçu : il applique des règles de sécurité, d'architecture et de performance à chaque session de Claude Code, avec un audit avant chaque git push."
+      liens:
+        - { label: "Voir le code", url: "https://github.com/aroldjoutsop/ad-guardrails" }
 - groupe: Vote en ligne et Mobile Money
   items:
     - titre: "Bal UAO, l'élection du roi et de la reine"
@@ -89,3 +103,9 @@
       texte: "Une proposition de site pour un centre médical de Yaoundé : spécialités en images, une page par service, prise de rendez-vous, accès et contact, bouton WhatsApp. C'est une maquette de démonstration, pas encore un site en service."
       liens:
         - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/sainte-bernadette-maquette/" }
+    - titre: "The ARCHV Project, une boutique de mode (maquette)"
+      image: archv.webp
+      techno: "Maquette · proposition"
+      texte: "Une maquette de boutique de mode : collections par marques, panier et mise en scène éditoriale animée. C'est une démonstration, pas une boutique en service."
+      liens:
+        - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/archv-maquette/" }

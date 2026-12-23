@@ -1,27 +1,44 @@
 ---
 layout: page
 title: Réalisations
+titre_seo: "Réalisations : applications, sites, vidéos et affiches"
 permalink: /realisations/
-description: Les applications, plateformes et sites réalisés par Arol Djoutsop, classés par type.
+description: "Applications mobiles, plateformes web, votes en ligne, plugin open source, vidéos et affiches : les projets réalisés par Arol Djoutsop, au Cameroun et ailleurs."
 ---
 <p>Voici une sélection de projets que j'ai conçus et développés, seul ou avec des partenaires au Cameroun, en Allemagne, en Turquie, en Suède et aux États-Unis. Ils sont classés par type de projet.</p>
 
 <div class="ad-events">
   {%- for g in site.data.projets %}
-  <div class="ad-events-sep"><span>{{ g.groupe }}</span></div>
+  <h2 class="ad-events-sep"><span>{{ g.groupe }}</span></h2>
   {%- for p in g.items %}
   <div class="ad-event">
-    <img src="{{ '/assets/img/' | append: p.image | relative_url }}" alt="" width="220" height="150" loading="lazy">
+    <img src="{{ '/assets/img/' | append: p.image | relative_url }}" alt="{{ p.titre | escape }}" width="220" height="150" loading="lazy">
     <div class="ad-event-body">
-      <p class="ad-event-meta">{% include icon.html n="cal" size=16 %} {{ p.techno }}</p>
+      <p class="ad-event-meta">{% include icon.html n="cal" px=16 %} {{ p.techno }}</p>
       <h3>{{ p.titre }}</h3>
       <p>{{ p.texte }}</p>
       {%- if p.liens.size > 0 %}
-      <p class="ad-event-links">{% for l in p.liens %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html n="ext" size=14 %} {{ l.label }}</a>{% endfor %}</p>
+      <p class="ad-event-links">{% for l in p.liens %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% include icon.html n="ext" px=14 %} {{ l.label }}</a>{% endfor %}</p>
       {%- endif %}
     </div>
   </div>
   {%- endfor %}
+  {%- endfor %}
+</div>
+
+{%- assign C = site.data.creations %}
+<h2 id="videos">Vidéos et spots publicitaires</h2>
+<p>Je réalise aussi des spots et des vidéos animées, notamment avec Remotion.</p>
+<div class="ad-media">
+  {%- for v in C.videos %}
+  <figure><video controls preload="none" playsinline width="{{ v.l }}" height="{{ v.h }}" poster="{{ C.base }}/videos/{{ v.fichier }}.webp" aria-label="{{ v.titre | escape }}"><source src="{{ C.base }}/videos/{{ v.fichier }}.mp4" type="video/mp4"></video><figcaption><strong>{{ v.titre }}</strong>{{ v.texte }}</figcaption></figure>
+  {%- endfor %}
+</div>
+
+<h2 id="affiches">Affiches et visuels</h2>
+<div class="ad-media">
+  {%- for a in C.affiches %}
+  <figure><img src="{{ C.base }}/images/visuals/{{ a.fichier }}.webp" alt="{{ a.texte | escape }}" width="{{ a.l }}" height="{{ a.h }}" loading="lazy"></figure>
   {%- endfor %}
 </div>
 

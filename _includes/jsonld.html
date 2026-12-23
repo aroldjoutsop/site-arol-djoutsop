@@ -1,0 +1,29 @@
+{%- comment -%} Données structurées. La personne garde le même @id que sur www.aroldjoutsop.tech, pour que Google et les IA relient les deux sites. {%- endcomment -%}
+{%- assign S = site.data.site -%}
+{%- assign person = S.portfolio | append: "#person" -%}
+{%- assign home = "/" | absolute_url -%}
+{%- assign here = page.url | absolute_url -%}
+{%- assign cat = site.data.cats | where: "id", page.categorie | first -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":{{ person | jsonify }},"name":{{ S.auteur | jsonify }},"alternateName":["Arol Sorelle Djoutsop","Arol Dejesus"],"url":{{ S.portfolio | jsonify }},"image":{{ "/assets/img/arol.jpg" | absolute_url | jsonify }},"jobTitle":"Ingénieur logiciel et IA","address":{"@type":"PostalAddress","addressLocality":"Yaoundé","addressCountry":"CM"},"sameAs":["https://www.wikidata.org/wiki/Q141694776",{{ S.github | jsonify }},{{ S.linkedin | jsonify }},{{ S.facebook | jsonify }}]},
+{"@type":["WebSite","Blog"],"@id":"{{ home }}#blog","url":{{ home | jsonify }},"name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"inLanguage":"fr","author":{"@id":{{ person | jsonify }}},"publisher":{"@id":{{ person | jsonify }}}}
+{%- if page.layout == "post" -%}
+,{"@type":"BlogPosting","@id":"{{ here }}#article","headline":{{ page.title | jsonify }},"description":{{ include.desc | jsonify }},"image":{{ include.image | absolute_url | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.modifie | default: page.date | date_to_xmlschema }}","articleSection":{{ cat.label | jsonify }},"inLanguage":"fr","mainEntityOfPage":{{ here | jsonify }},"isPartOf":{"@id":"{{ home }}#blog"},"author":{"@id":{{ person | jsonify }}},"publisher":{"@id":{{ person | jsonify }}}}
+,{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":{{ home | jsonify }}},{"@type":"ListItem","position":2,"name":"Articles","item":{{ "/articles/" | absolute_url | jsonify }}},{"@type":"ListItem","position":3,"name":{{ cat.label | jsonify }},"item":{{ "/categorie/" | append: page.categorie | append: "/" | absolute_url | jsonify }}},{"@type":"ListItem","position":4,"name":{{ page.title | jsonify }}}]}
+{%- elsif page.url == "/auteur/arol-djoutsop/" or page.url == "/a-propos/" -%}
+,{"@type":"ProfilePage","@id":"{{ here }}#page","url":{{ here | jsonify }},"name":{{ page.title | jsonify }},"inLanguage":"fr","mainEntity":{"@id":{{ person | jsonify }}}}
+{%- elsif page.url == "/realisations/" -%}
+{%- for v in site.data.creations.videos -%}
+,{"@type":"VideoObject","name":{{ v.titre | jsonify }},"description":{{ v.texte | jsonify }},"thumbnailUrl":"{{ site.data.creations.base }}/videos/{{ v.fichier }}.webp","contentUrl":"{{ site.data.creations.base }}/videos/{{ v.fichier }}.mp4","uploadDate":"2026-12-23T00:00:00+01:00","duration":"PT{{ v.secondes }}S","inLanguage":"fr","creator":{"@id":{{ person | jsonify }}}}
+{%- endfor -%}
+{%- endif -%}
+{%- if include.contenu contains '<details class="ad-faq">' -%}
+{%- assign blocs = include.contenu | split: '<details class="ad-faq">' -%}
+,{"@type":"FAQPage","@id":"{{ here }}#faq","inLanguage":"fr","mainEntity":[
+{%- for b in blocs offset: 1 -%}{%- assign p = b | split: "</summary>" -%}{%- assign r = p[1] | split: "</details>" | first -%}
+{"@type":"Question","name":{{ p[0] | strip_html | strip | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ r | strip_html | strip | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]}
+{%- endif -%}
+]}
+</script>

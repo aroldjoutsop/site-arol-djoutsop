@@ -1,0 +1,16 @@
+# Vidéos et affiches, hébergées sur www.aroldjoutsop.tech (une seule copie des fichiers).
+base: https://www.aroldjoutsop.tech/assets
+videos:
+  - { fichier: spot-nkwel-portee-de-main, l: 1280, h: 720, secondes: 39, titre: "NKWEL, tout est à portée de main", texte: "Spot publicitaire de l'application NKWEL, animé avec Remotion." }
+  - { fichier: promo-nkwel-verticale, l: 540, h: 960, secondes: 80, titre: "NKWEL, tout ton quartier dans ta poche", texte: "Vidéo promotionnelle verticale avec voix off, pour les réseaux sociaux." }
+  - { fichier: spot-mua-tum, l: 720, h: 1280, secondes: 44, titre: "MUA-TUM, la livraison à prix fixe", texte: "Spot de lancement vertical du service de livraison MUA-TUM." }
+  - { fichier: spot-nkwel-marketplace, l: 1280, h: 720, secondes: 56, titre: "NKWEL, la marketplace numérique", texte: "Spot publicitaire de la marketplace NKWEL, animé avec Remotion." }
+  - { fichier: presentation-ad-guardrails, l: 1280, h: 720, secondes: 69, titre: "AD Guardrails, le plugin en une minute", texte: "Vidéo de présentation sous-titrée de mon plugin open source pour Claude Code, animée avec Remotion." }
+affiches:
+  - { fichier: nkwel-courses, l: 1000, h: 1000, texte: "Visuel publicitaire NKWEL : faites vos achats sans vous déplacer" }
+  - { fichier: reconnect-4-jours, l: 1000, h: 1240, texte: "Affiche RE.CONNECT 2027 : 4 jours de rencontres B2B à Yaoundé" }
+  - { fichier: nkwel-semaine, l: 1000, h: 1250, texte: "Visuel NKWEL de début de semaine présentant l'application mobile" }
+  - { fichier: nkwel-eid, l: 1000, h: 1000, texte: "Visuel publicitaire NKWEL pour les repas de l'Aïd" }
+  - { fichier: nkwel-week-end, l: 1000, h: 1250, texte: "Visuel NKWEL « Bon début du week-end » avec notifications sur téléphone" }
+  - { fichier: reconnect-b2b, l: 982, h: 1246, texte: "Affiche RE.CONNECT 2027 : rencontres entrepreneuriales de NKWEL" }
+  - { fichier: nkwel-stores, l: 1000, h: 750, texte: "Visuel d'annonce NKWEL sur l'App Store et Google Play" }

@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Auteur : {{ site.data.site.auteur }} (Arol Sorelle Djoutsop, aussi connu sous Arol Dejesus), ingénieur logiciel et IA à Yaoundé, Cameroun. Site principal : {{ site.data.site.portfolio }}
+
+## Pages
+{% for n in site.data.nav %}{% unless n.ext %}- [{{ n.label }}]({{ n.url | absolute_url }})
+{% endunless %}{% endfor %}- [Foire aux questions]({{ '/foire-aux-questions/' | absolute_url }})
+- [Contact]({{ '/contact/' | absolute_url }})
+{% for c in site.data.cats %}
+## {{ c.label }}
+{% assign ps = site.posts | where: "categorie", c.id %}{% for p in ps %}- [{{ p.title }}]({{ p.url | absolute_url }}) : {{ p.extrait | strip_html | strip_newlines }}
+{% endfor %}{% endfor %}

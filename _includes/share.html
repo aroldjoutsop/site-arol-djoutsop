@@ -5,10 +5,10 @@
     <a href="{{ S.portfolio }}" data-share="facebook" class="is-fb" target="_blank" rel="noopener" aria-label="Partager sur Facebook">{% include icon.html n="fb" %} Facebook</a>
     <a href="{{ S.portfolio }}" data-share="x" class="is-x" target="_blank" rel="noopener" aria-label="Partager sur X">{% include icon.html n="x" %} X</a>
     <a href="{{ S.portfolio }}" data-share="linkedin" class="is-in" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn">{% include icon.html n="in" %} LinkedIn</a>
-    <a href="{{ S.whatsapp }}" data-share="whatsapp" class="is-wa" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">{% include icon.html n="wa" size=18 %} WhatsApp</a>
+    <a href="{{ S.whatsapp }}" data-share="whatsapp" class="is-wa" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">{% include icon.html n="wa" px=18 %} WhatsApp</a>
   </div>
   <div class="ad-copy-row">
     <input readonly data-copy-url aria-label="Lien de la page" value="{{ page.url | absolute_url }}">
-    <button class="ad-btn" data-copy-btn>{% include icon.html n="copy" size=16 %} <span data-copy-label>Copier le lien</span></button>
+    <button class="ad-btn" data-copy-btn>{% include icon.html n="copy" px=16 %} <span data-copy-label>Copier le lien</span></button>
   </div>
 </div>

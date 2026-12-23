@@ -9,9 +9,9 @@
 {%- if total == 0 -%}<p class="ad-empty">Aucun article pour le moment. Revenez bientôt.</p>{%- endif -%}
 {%- unless include.nopager %}
 <nav class="ad-pager{% if pages < 2 %} is-single{% endif %}" data-pager aria-label="Pages d'articles">
-  <button class="ad-btn ad-btn-ghost" data-prev disabled>{% include icon.html n="right" size=16 flip=true %} Précédent</button>
+  <button class="ad-btn ad-btn-ghost" data-prev disabled>{% include icon.html n="right" px=16 flip=true %} Précédent</button>
   <span data-page-label>Page 1 sur {{ pages }}</span>
-  <button class="ad-btn" data-next>Suivant {% include icon.html n="right" size=16 %}</button>
+  <button class="ad-btn" data-next>Suivant {% include icon.html n="right" px=16 %}</button>
 </nav>
 {%- endunless %}
 </div>

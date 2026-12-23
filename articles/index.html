@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Articles
+titre_seo: "Tous les articles du blog d'Arol Djoutsop"
 permalink: /articles/
-description: Tous les articles du blog d'Arol Djoutsop, classés par thème.
+description: "Tous les articles du blog d'Arol Djoutsop, classés par thème : sites web, applications mobiles, SEO et GEO, études de cas, IA, DevOps et sécurité."
 ---
 <section class="ad-container ad-hub">
   <h1 class="ad-page-title" data-reveal>Articles</h1>
@@ -14,13 +15,13 @@ description: Tous les articles du blog d'Arol Djoutsop, classés par thème.
     {%- for c in site.data.cats -%}
     {%- assign n = site.posts | where: "categorie", c.id | size -%}
     <a class="ad-hub-item" href="{{ '/categorie/' | append: c.id | append: '/' | relative_url }}">
-      <span class="ad-cat-icon is-sm" style="background:{{ c.color }}">{% include cat-icon.html id=c.id size=24 %}</span>
+      <span class="ad-cat-icon is-sm" style="background:{{ c.color }}">{% include cat-icon.html id=c.id px=24 %}</span>
       <span><strong>{{ c.label }}</strong><small>{{ n }} Article{% if n > 1 %}s{% endif %}</small></span>
     </a>
     {%- endfor -%}
   </div>
 </section>
 <section class="ad-container ad-section" id="articles">
-  <div class="ad-section-head"><h3 class="ad-title">{% include icon.html n="sparkle" %} Tous les articles</h3></div>
+  <div class="ad-section-head"><h2 class="ad-title">{% include icon.html n="sparkle" %} Tous les articles</h2></div>
   {% include grid.html posts=site.posts %}
 </section>

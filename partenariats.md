@@ -1,7 +1,8 @@
 ---
 title: Partenariats
+titre_seo: "Partenariats avec un développeur web et mobile"
 permalink: /partenariats/
-description: Travailler avec Arol Djoutsop en tant qu'agence, freelance, école ou organisation.
+description: "Agences, freelances, écoles, ONG ou organisateurs d'événements : travaillez avec Arol Djoutsop sur vos sites, applications, paiements Mobile Money et projets IA."
 ---
 Je travaille déjà avec des partenaires au Cameroun et à l'étranger, sur des projets d'applications, de plateformes et de sites. Si vous cherchez un développeur fiable pour renforcer votre équipe ou réaliser vos projets, discutons-en.
 

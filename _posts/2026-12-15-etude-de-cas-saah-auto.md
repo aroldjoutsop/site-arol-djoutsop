@@ -1,5 +1,6 @@
 ---
 title: "Étude de cas : Saah Auto, une application pour vendre des voitures"
+titre_seo: "Étude de cas : Saah Auto, vendre des voitures en ligne"
 date: 2026-12-15 01:50:00 +0100
 categorie: cas
 image: /assets/img/saah-auto.jpg

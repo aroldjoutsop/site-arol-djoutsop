@@ -1,7 +1,7 @@
 ---
 title: Foire aux questions
 permalink: /foire-aux-questions/
-description: Les réponses aux questions les plus fréquentes sur le blog et les services d'Arol Djoutsop.
+description: "Prix d'un site, paiement Orange Money et MTN MoMo, travail à distance, maintenance : les réponses aux questions fréquentes posées à Arol Djoutsop."
 ---
 Voici les réponses aux questions qu'on me pose le plus souvent. Si la vôtre n'y est pas, [écrivez-moi](/contact/).
 

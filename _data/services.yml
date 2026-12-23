@@ -6,7 +6,7 @@
   points: ["React & Next.js", "API Node.js", "E-commerce & SaaS"]
 - id: mobile
   cat: mobile
-  color: "#f34115"
+  color: "#cb320a"
   titre: "Applications mobiles iOS et Android"
   texte: "Une seule base de code Flutter pour iOS et Android, avec paiement Mobile Money et publication sur les stores."
   points: ["Flutter", "Mobile Money", "Publication stores"]
@@ -24,7 +24,7 @@
   points: ["Cloud & CI/CD", "Cybersécurité", "Suivi & support"]
 - id: design
   cat: design
-  color: "#12898f"
+  color: "#0f757a"
   titre: "Design, motion et vidéo"
   texte: "Interfaces UI/UX, affiches, motion design et vidéos animées générées par le code avec Remotion."
   points: ["UI/UX", "Motion design", "Remotion"]

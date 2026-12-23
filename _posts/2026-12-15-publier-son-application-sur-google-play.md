@@ -1,5 +1,6 @@
 ---
 title: "Publier son application sur Google Play : les étapes à prévoir"
+titre_seo: "Publier son application sur Google Play : les étapes"
 date: 2026-12-15 06:00:00 +0100
 categorie: mobile
 image: "https://images.pexels.com/photos/8194595/pexels-photo-8194595.jpeg?auto=compress&cs=tinysrgb&w=1260"

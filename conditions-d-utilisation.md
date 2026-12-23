@@ -2,7 +2,7 @@
 title: Conditions d'utilisation
 permalink: /conditions-d-utilisation/
 sans_partage: true
-description: Les conditions d'utilisation du blog d'Arol Djoutsop.
+description: "Les conditions d'utilisation du blog d'Arol Djoutsop : contenu des articles, reprise d'extraits, liens externes et responsabilité."
 ---
 *Dernière mise à jour : 15 décembre 2026*
 

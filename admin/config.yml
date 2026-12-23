@@ -35,6 +35,7 @@ collections:
     preview_path: "/{{slug}}/"
     fields:
       - { label: "Titre", name: title, widget: string }
+      - { label: "Titre court pour Google", name: titre_seo, widget: string, required: false, hint: "Facultatif. 60 caractères au maximum, utile si le titre est long." }
       - { label: "Date de publication", name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ", time_format: "HH:mm" }
       - label: "Catégorie"
         name: categorie

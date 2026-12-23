@@ -1,5 +1,6 @@
 ---
 title: "Intégrer Orange Money et MTN MoMo dans votre application : comment ça marche"
+titre_seo: "Intégrer Orange Money et MTN MoMo dans une application"
 date: 2026-12-15 07:00:00 +0100
 categorie: mobile
 image: "https://images.pexels.com/photos/5239806/pexels-photo-5239806.jpeg?auto=compress&cs=tinysrgb&w=1260"

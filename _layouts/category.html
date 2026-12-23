@@ -5,7 +5,7 @@ layout: default
 {%- assign posts = site.posts | where: "categorie", page.cat -%}
 <section class="ad-container ad-cat-hero" data-reveal>
   <div class="ad-cat-hero-left">
-    <span class="ad-cat-icon" style="background:{{ c.color }}">{% include cat-icon.html id=c.id size=34 %}</span>
+    <span class="ad-cat-icon" style="background:{{ c.color }}">{% include cat-icon.html id=c.id px=34 %}</span>
     <div>
       <h1>{{ c.label }}</h1>
       <p>Une collection de <strong>{{ posts.size }} article{% if posts.size > 1 %}s{% endif %}</strong></p>
@@ -14,6 +14,7 @@ layout: default
   <p class="ad-cat-hero-desc">{{ c.description }}</p>
 </section>
 <section class="ad-container ad-section" id="articles">
+  <h2 class="ad-sr">Articles</h2>
   {% include grid.html posts=posts %}
 </section>
 

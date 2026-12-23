@@ -1,5 +1,6 @@
 ---
 title: "Préparer son projet digital en une page avant de contacter un développeur"
+titre_seo: "Préparer son projet digital en une page"
 date: 2026-12-15 08:30:00 +0100
 categorie: web
 image: "https://images.pexels.com/photos/1420702/pexels-photo-1420702.jpeg?auto=compress&cs=tinysrgb&w=1260"

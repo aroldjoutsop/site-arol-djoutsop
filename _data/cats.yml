@@ -6,7 +6,7 @@
   description: "Site vitrine, boutique en ligne ou application web : comment choisir, préparer et réussir votre projet, sans jargon. Prix, délais, contenu, hébergement : tout ce qu'il faut savoir avant de se lancer."
 - id: mobile
   label: Mobile
-  color: "#f34115"
+  color: "#cb320a"
   description: "Applications Android et iPhone, paiement Orange Money et MTN MoMo, publication sur Google Play et l'App Store : les étapes et les choix qui comptent pour une application utile au quotidien."
 - id: seo
   label: SEO & GEO
@@ -14,7 +14,7 @@
   description: "Être trouvé sur Google à Yaoundé, Douala ou ailleurs, et être cité par ChatGPT, Gemini ou Perplexity : des méthodes concrètes pour que vos clients vous trouvent."
 - id: cas
   label: Études de cas
-  color: "#12898f"
+  color: "#0f757a"
   description: "Des projets réels racontés de l'intérieur : le besoin de départ, les choix techniques, les difficultés et ce qu'on en retient pour vos propres projets."
 - id: ia
   label: IA

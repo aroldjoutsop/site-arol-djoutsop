@@ -1,7 +1,8 @@
 {%- assign p = include.p -%}{%- assign c = site.data.cats | where: "id", p.categorie | first -%}
 {%- if p.image and p.image != "" -%}
 {%- assign isrc = p.image -%}{%- unless isrc contains "://" -%}{%- assign isrc = p.image | relative_url -%}{%- endunless -%}
-<img src="{{ isrc }}" alt="{{ p.title | escape }}" {% unless include.big %}loading="lazy" {% endunless %}width="840" height="560">
+{%- capture srcset -%}{%- if isrc contains "images.pexels.com" and isrc contains "w=1260" -%}{{ isrc | replace: "w=1260", "w=480" }} 480w, {{ isrc | replace: "w=1260", "w=840" }} 840w, {{ isrc }} 1260w{%- endif -%}{%- endcapture -%}
+<img src="{{ isrc }}"{% if srcset != "" %} srcset="{{ srcset | escape_once }}" sizes="{% if include.big %}(max-width: 900px) 100vw, 840px{% else %}(max-width: 700px) 100vw, 400px{% endif %}"{% endif %} alt="{{ p.title | escape }}" {% if include.big %}fetchpriority="high" {% else %}loading="lazy" {% endif %}width="840" height="560">
 {%- else -%}
-<div class="ad-illus" style="--c:{{ c.color | default: '#206a35' }}"><span class="ad-illus-ring"></span><span class="ad-illus-ring is-2"></span><span class="ad-illus-icon">{% if include.big %}{% include cat-icon.html id=p.categorie size=64 %}{% else %}{% include cat-icon.html id=p.categorie size=54 %}{% endif %}</span>{% if p.points and p.points.size > 0 %}<ul class="ad-illus-points">{% for t in p.points %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}</div>
+<div class="ad-illus" style="--c:{{ c.color | default: '#206a35' }}"><span class="ad-illus-ring"></span><span class="ad-illus-ring is-2"></span><span class="ad-illus-icon">{% if include.big %}{% include cat-icon.html id=p.categorie px=64 %}{% else %}{% include cat-icon.html id=p.categorie px=54 %}{% endif %}</span>{% if p.points and p.points.size > 0 %}<ul class="ad-illus-points">{% for t in p.points %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}</div>
 {%- endif -%}

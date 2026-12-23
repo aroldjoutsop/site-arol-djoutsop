@@ -1,5 +1,6 @@
 ---
 title: "Site vitrine, boutique en ligne ou application web : lequel choisir ?"
+titre_seo: "Site vitrine, boutique ou application web : que choisir ?"
 date: 2026-12-15 08:00:00 +0100
 categorie: web
 image: "https://images.pexels.com/photos/17485352/pexels-photo-17485352.jpeg?auto=compress&cs=tinysrgb&w=1260"

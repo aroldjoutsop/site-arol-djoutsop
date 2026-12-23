@@ -8,13 +8,14 @@ layout: default
 {%- assign mi = art.date | date: "%-m" | minus: 1 -%}
 <div class="ad-container ad-post-wrap">
   <article class="ad-post" data-reveal>
+    <nav class="ad-crumbs" aria-label="Fil d'Ariane"><a href="{{ '/' | relative_url }}">Accueil</a><span aria-hidden="true">/</span><a href="{{ '/articles/' | relative_url }}">Articles</a><span aria-hidden="true">/</span><a href="{{ catlink }}">{{ c.label }}</a></nav>
     <h1>{{ art.title }}</h1>
     <div class="ad-post-meta">
-      <span>{% include icon.html n="cal" size=17 %} Publié le : {{ art.date | date: "%-d" }} {{ mois[mi] }} {{ art.date | date: "%Y - %H:%M" }}</span>
+      <span>{% include icon.html n="cal" px=17 %} Publié le : {{ art.date | date: "%-d" }} {{ mois[mi] }} {{ art.date | date: "%Y - %H:%M" }}</span>
       <a href="{{ '/auteur/arol-djoutsop/' | relative_url }}"><img src="{{ '/assets/img/arol-avatar.jpg' | relative_url }}" alt="" width="30" height="30"> <strong>{{ S.auteur }}</strong></a>
-      <span>{% include icon.html n="clock" size=17 %} {{ art.minutes | default: 3 }} Min de lecture</span>
+      <span>{% include icon.html n="clock" px=17 %} {{ art.minutes | default: 3 }} Min de lecture</span>
       {%- assign lv = art.niveau | default: 1 -%}
-      <span>{% include icon.html n="award" size=17 %} Difficulté <span class="ad-stars" aria-label="{{ lv }} sur 3">{% for i in (1..3) %}{% if i <= lv %}{% include icon.html n="star" on=true %}{% else %}{% include icon.html n="star" %}{% endif %}{% endfor %}</span></span>
+      <span>{% include icon.html n="award" px=17 %} Difficulté <span class="ad-stars" aria-label="{{ lv }} sur 3">{% for i in (1..3) %}{% if i <= lv %}{% include icon.html n="star" on=true %}{% else %}{% include icon.html n="star" %}{% endif %}{% endfor %}</span></span>
     </div>
     <div class="ad-post-cover{% if art.credit and art.image %} has-credit{% endif %}">{% include cover.html p=art big=true %}</div>
     {%- if art.credit and art.image %}
@@ -24,7 +25,7 @@ layout: default
     <div class="ad-post-body">{% include fixlinks.html html=content %}</div>
     <div class="ad-post-tax">
       <p><span>Dans la catégorie :</span> <a href="{{ catlink }}" class="ad-pill is-inline" style="background:{{ c.color }}">{{ c.label }}</a></p>
-      {%- if art.tag and art.tag != "" %}<p><span>Taggé dans :</span> <span class="ad-tag">{% include icon.html n="tag" size=14 %} {{ art.tag }}</span></p>{% endif %}
+      {%- if art.tag and art.tag != "" %}<p><span>Taggé dans :</span> <span class="ad-tag">{% include icon.html n="tag" px=14 %} {{ art.tag }}</span></p>{% endif %}
     </div>
     {% include promo.html alt=true %}
     {% include share.html titre="Partager l'article :" %}
@@ -34,7 +35,7 @@ layout: default
   {%- assign others = site.posts | where_exp: "x", "x.categorie != art.categorie" -%}
   <aside class="ad-more" data-reveal>
     <div class="ad-more-head">
-      <span class="ad-more-icon" style="background:{{ c.color }}">{% include icon.html n="tag" size=24 %}</span>
+      <span class="ad-more-icon" style="background:{{ c.color }}">{% include icon.html n="tag" px=24 %}</span>
       <div><small>Plus dans cette catégorie</small><strong>{{ c.label }}</strong></div>
       <a href="{{ catlink }}" class="ad-btn">Voir tous les articles</a>
     </div>
@@ -51,8 +52,8 @@ layout: default
 
   <section class="ad-comments" id="commentaires" data-reveal>
     <div class="ad-comments-head">
-      <a href="{{ '/' | relative_url }}#ad-sub-email" class="ad-comments-sub">{% include icon.html n="mail" size=16 %} S'abonner</a>
-      <span>{% include icon.html n="dots" size=16 %}</span>
+      <a href="{{ '/' | relative_url }}#ad-sub-email" class="ad-comments-sub">{% include icon.html n="mail" px=16 %} S'abonner</a>
+      <span>{% include icon.html n="dots" px=16 %}</span>
     </div>
     <form class="ad-comment-form" data-comment-form>
       <div class="ad-comment-box">

@@ -1,5 +1,6 @@
 ---
 title: "Étude de cas : organiser une élection en ligne avec paiement Mobile Money"
+titre_seo: "Étude de cas : un vote en ligne payé par Mobile Money"
 date: 2026-12-15 03:00:00 +0100
 categorie: cas
 image: /assets/img/bal-uao.jpg

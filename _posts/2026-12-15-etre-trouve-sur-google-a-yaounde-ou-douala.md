@@ -1,5 +1,6 @@
 ---
 title: "Être trouvé sur Google à Yaoundé ou à Douala : les bases du référencement local"
+titre_seo: "Être trouvé sur Google à Yaoundé ou à Douala"
 date: 2026-12-15 05:30:00 +0100
 categorie: seo
 image: "https://images.pexels.com/photos/6986455/pexels-photo-6986455.jpeg?auto=compress&cs=tinysrgb&w=1260"

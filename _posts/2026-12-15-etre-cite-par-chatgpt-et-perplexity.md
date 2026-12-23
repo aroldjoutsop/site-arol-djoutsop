@@ -1,5 +1,6 @@
 ---
 title: "Être cité par ChatGPT et Perplexity : le GEO expliqué simplement"
+titre_seo: "Être cité par ChatGPT et Perplexity : le GEO expliqué"
 date: 2026-12-15 05:00:00 +0100
 categorie: seo
 image: "https://images.pexels.com/photos/40193375/pexels-photo-40193375.jpeg?auto=compress&cs=tinysrgb&w=1260"

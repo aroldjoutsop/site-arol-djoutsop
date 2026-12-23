@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Services
+titre_seo: "Sites, applications, SEO et IA : les services d'Arol Djoutsop"
 permalink: /services/
 hero: /assets/img/arol-hero.jpg
 description: Sites, applications, DevOps, cybersécurité, automatisation par l'IA, SEO et design. Les services d'Arol Djoutsop pour les entreprises, écoles et organisations.
@@ -20,7 +21,7 @@ description: Sites, applications, DevOps, cybersécurité, automatisation par l'
 <div class="ad-svc-grid">
   {%- for svc in site.data.services %}
   <div class="ad-svc">
-    <span class="ad-cat-icon is-sm" style="background:{{ svc.color }}">{% include cat-icon.html id=svc.cat size=22 %}</span>
+    <span class="ad-cat-icon is-sm" style="background:{{ svc.color }}">{% include cat-icon.html id=svc.cat px=22 %}</span>
     <h3>{{ svc.titre }}</h3>
     <p>{{ svc.texte }}</p>
     <ul class="ad-svc-points">{% for pt in svc.points %}<li>{{ pt }}</li>{% endfor %}</ul>
