@@ -109,6 +109,12 @@
       texte: "Une maquette de place de marché de vêtements d'occasion : recherche et catalogue par rayon, style et prix, boutiques, panier, espace vendeur et version application. Boutiques, articles et prix sont fictifs : rien n'y est vendu."
       liens:
         - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/sapea-maquette/" }
+    - titre: "Nuralya, une conciergerie privée à Marrakech (maquette)"
+      image: nuralya.webp
+      techno: "Maquette · proposition"
+      texte: "Une maquette de site pour une conciergerie privée : tables, villas, chauffeurs, bien-être et escapades, avec un carnet pour composer son séjour. La marque et les contenus sont inventés."
+      liens:
+        - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/nuralya-maquette/" }
     - titre: "The ARCHV Project, une boutique de mode (maquette)"
       image: archv.webp
       techno: "Maquette · proposition"

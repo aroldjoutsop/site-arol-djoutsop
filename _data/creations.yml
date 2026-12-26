@@ -6,6 +6,8 @@ videos:
   - { fichier: spot-mua-tum, l: 720, h: 1280, secondes: 44, titre: "MUA-TUM, la livraison à prix fixe", texte: "Spot de lancement vertical du service de livraison MUA-TUM." }
   - { fichier: spot-nkwel-marketplace, l: 1280, h: 720, secondes: 56, titre: "NKWEL, la marketplace numérique", texte: "Spot publicitaire de la marketplace NKWEL, animé avec Remotion." }
   - { fichier: presentation-ad-guardrails, l: 1280, h: 720, secondes: 69, titre: "AD Guardrails, le plugin en une minute", texte: "Vidéo de présentation sous-titrée de mon plugin open source pour Claude Code, animée avec Remotion." }
+  - { fichier: motion-mua-tum-application, l: 540, h: 960, secondes: 63, titre: "MUA-TUM, l'application en une minute", texte: "Motion design vertical : suivi en direct, paiement Mobile Money et remise du colis par code." }
+  - { fichier: motion-mua-tum-pour-tous, l: 720, h: 1280, secondes: 80, titre: "MUA-TUM, la livraison pour tout le monde", texte: "Motion design vertical illustré : vendeurs, acheteurs et entreprises, de l'envoi à la livraison." }
 affiches:
   - { fichier: nkwel-courses, l: 1000, h: 1000, texte: "Visuel publicitaire NKWEL : faites vos achats sans vous déplacer" }
   - { fichier: reconnect-4-jours, l: 1000, h: 1240, texte: "Affiche RE.CONNECT 2027 : 4 jours de rencontres B2B à Yaoundé" }
