@@ -103,6 +103,12 @@
       texte: "Une proposition de site pour un centre médical de Yaoundé : spécialités en images, une page par service, prise de rendez-vous, accès et contact, bouton WhatsApp. C'est une maquette de démonstration, pas encore un site en service."
       liens:
         - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/sainte-bernadette-maquette/" }
+    - titre: "Sapéa, la mode d'occasion (maquette)"
+      image: sapea.webp
+      techno: "Maquette · proposition"
+      texte: "Une maquette de place de marché de vêtements d'occasion : recherche et catalogue par rayon, style et prix, boutiques, panier, espace vendeur et version application. Boutiques, articles et prix sont fictifs : rien n'y est vendu."
+      liens:
+        - { label: "Voir la démo", url: "https://aroldjoutsop.github.io/sapea-maquette/" }
     - titre: "The ARCHV Project, une boutique de mode (maquette)"
       image: archv.webp
       techno: "Maquette · proposition"
